@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d2c">
+<title>O Sermão do Monte — Carrossel</title>
+<style>
+:root{--navy:#101d2c;--blue:#1b3044;--gold:#d8b66d;--cream:#f4ecd9;--ink:#182331;--muted:#b9c4c8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0a111b;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{display:grid;place-items:center;padding:18px}
+.app{width:min(100%,560px);display:grid;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e8d7ae;font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.stage{position:relative;width:100%;aspect-ratio:9/16;max-height:calc(100dvh - 145px);min-height:420px;overflow:hidden;border:1px solid #927a4b;border-radius:18px;background:var(--navy);box-shadow:0 22px 70px #0009}
+.slides{height:100%;display:flex;transition:transform .45s cubic-bezier(.2,.75,.2,1);will-change:transform}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;padding:7.2% 7.5% 8%;display:flex;flex-direction:column;justify-content:center;background:
+ radial-gradient(ellipse at 50% 5%,#d9b96c22,transparent 34%),
+ linear-gradient(145deg,#172a3d 0%,#0e1a29 64%,#1a2a32 100%);isolation:isolate}
+.slide:before{content:"";position:absolute;inset:3.2%;border:1px solid #d8b66d80;pointer-events:none;z-index:-1}
+.slide:after{content:"✦";position:absolute;top:5%;right:9%;font-size:clamp(22px,5vw,42px);color:#e7c979;opacity:.9;text-shadow:0 0 22px #f5d98b}
+.kicker{color:#e4c77f;font:600 clamp(10px,1.8vw,15px)/1.2 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:0 0 2.5%}
+h1,h2{color:#f4e8ca;text-align:center;text-transform:uppercase;line-height:1.03;margin:0 0 4%;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,5.2vw,48px);letter-spacing:.035em}
+h2{font-size:clamp(24px,4.7vw,42px);letter-spacing:.025em}
+.subtitle{color:#d7c69f;text-align:center;font-size:clamp(15px,2.8vw,23px);margin:-2% 0 4%}
+.rule{width:24%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 5%}
+.copy{color:#f5f0e5;font-size:clamp(16px,2.65vw,26px);line-height:1.19;letter-spacing:.005em;white-space:pre-line;text-align:left;overflow-wrap:anywhere}
+.copy.center{text-align:center}
+.copy.compact{font-size:clamp(14px,2.3vw,22px);line-height:1.14}
+.copy.small{font-size:clamp(13px,2vw,20px);line-height:1.12}
+.scripture{color:#e9d7a9;font-weight:700}
+.footer{margin-top:auto;padding-top:3%;display:flex;justify-content:space-between;align-items:center;color:#c5b68f;font:600 clamp(9px,1.5vw,12px)/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.star{color:#e6c574;font-size:18px}
+.manger{display:flex;justify-content:center;align-items:center;margin:2% 0 5%;height:20%;color:#e7c77f}
+.manger svg{width:min(70%,310px);height:100%;opacity:.9}
+.controls{display:flex;align-items:center;gap:10px;justify-content:space-between;font:13px system-ui,sans-serif;color:#d9d4c7}
+button{border:1px solid #a58b55;background:#182a3b;color:#f4e8ca;border-radius:999px;padding:11px 17px;font:600 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button:hover{background:#263e53}button:focus-visible{outline:3px solid #f0d18a;outline-offset:3px}
+.progress{height:3px;background:#ffffff24;flex:1;border-radius:5px;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:width .25s}
+.counter{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.hint{text-align:center;color:#9eabb2;font:11px system-ui,sans-serif}
+@media(max-height:650px){body{padding:8px}.stage{max-height:calc(100dvh - 118px);min-height:0}.slide{padding:6% 7%}.copy{line-height:1.12}}
+@media(prefers-reduced-motion:reduce){.slides,.bar{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+ <div class="top"><span>✦ O Sermão do Monte</span><span>Mateus 5, 6 e 7</span></div>
+ <section class="stage" aria-label="Carrossel vertical do Sermão do Monte">
+  <div class="slides" id="slides">
+   <article class="slide">
+    <p class="kicker">Palavras de Jesus</p>
+    <h1>O Sermão<br>do Monte</h1>
+    <p class="subtitle">Mateus capítulos (5,6,7)</p><div class="rule"></div>
+    <div class="manger" aria-hidden="true"><svg viewBox="0 0 300 170" fill="none"><path d="M30 142Q150 105 270 142" stroke="#d8b66d" stroke-width="2"/><path d="M75 137L105 93H195L225 137" stroke="#d8b66d" stroke-width="3"/><path d="M105 93L150 54L195 93" stroke="#e9d7a9" stroke-width="3"/><path d="M150 12V39M119 24L136 43M181 24L164 43" stroke="#e9c979" stroke-width="2"/><circle cx="150" cy="48" r="7" fill="#e9c979"/><path d="M115 130Q150 112 185 130" stroke="#d8b66d" stroke-width="3"/></svg></div>
+    <div class="copy center">1 Quando Jesus viu aquelas multidões, subiu um monte e sentou-se. Os seus discípulos chegaram perto dele,
+2 e ele começou a ensiná-los.
+Jesus disse:</div>
+    <div class="footer"><span>Mateus 5</span><span>01</span></div>
+   </article>
+   <article class="slide"><p class="kicker">Mateus 5 · As bem-aventuranças</p><h2>Felizes são vocês</h2><div class="rule"></div><div class="copy">3 — Felizes as pessoas que sabem que são espiritualmente pobres, pois o Reino do Céu é delas.
+4 — Felizes as pessoas que choram, pois Deus as consolará.
+5 — Felizes as pessoas humildes, pois receberão o que Deus tem prometido.
+6 — Felizes as pessoas que têm fome e sede de fazer a vontade de Deus, pois ele as deixará completamente satisfeitas.</div><div class="footer"><span>O Sermão do Monte</span><span>02</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5 · As bem-aventuranças</p><h2>Felizes são vocês</h2><div class="rule"></div><div class="copy">7 — Felizes as pessoas que têm misericórdia dos outros, pois Deus terá misericórdia delas.
+8 — Felizes as pessoas que têm o coração puro, pois elas verão a Deus.
+9 — Felizes as pessoas que trabalham pela paz, pois Deus as tratará como seus filhos.
+10 — Felizes as pessoas que sofrem perseguições por fazerem a vontade de Deus, pois o Reino do Céu é delas.</div><div class="footer"><span>O Sermão do Monte</span><span>03</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5 · As bem-aventuranças</p><h2>Recompensa no céu</h2><div class="rule"></div><div class="copy">11 — Felizes são vocês quando os insultam, perseguem e dizem todo tipo de calúnia contra vocês por serem meus seguidores.
+12 Fiquem alegres e felizes, pois uma grande recompensa está guardada no céu para vocês. Porque foi assim mesmo que perseguiram os profetas que viveram antes de vocês.</div><div class="footer"><span>O Sermão do Monte</span><span>04</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>Jesus disse</h2><div class="rule"></div><div class="copy">13 — Vocês são o sal para a humanidade; mas, se o sal perde o gosto, deixa de ser sal e não serve para mais nada. É jogado fora e pisado pelas pessoas que passam.
+14 — Vocês são a luz para o mundo. Não se pode esconder uma cidade construída sobre um monte.
+15 Ninguém acende uma lamparina para colocá-la debaixo de um cesto. Pelo contrário, ela é colocada no lugar próprio para que ilumine todos os que estão na casa.</div><div class="footer"><span>Sal da terra · Luz do mundo</span><span>05</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>A Lei de Moisés</h2><div class="rule"></div><div class="copy compact">17 — Não pensem que eu vim para acabar com a Lei de Moisés ou com os ensinamentos dos Profetas. Não vim para acabar com eles, mas para dar o seu sentido completo.
+18 Eu afirmo a vocês que isto é verdade: enquanto o céu e a terra durarem, nada será tirado da Lei — nem a menor letra, nem qualquer acento. E assim será até o fim de todas as coisas.</div><div class="footer"><span>O Sermão do Monte</span><span>06</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>A Lei de Moisés</h2><div class="rule"></div><div class="copy compact">19 Portanto, qualquer um que desobedecer ao menor mandamento e ensinar os outros a fazerem o mesmo será considerado o menor no Reino do Céu. Por outro lado, quem obedecer à Lei e ensinar os outros a fazerem o mesmo será considerado grande no Reino do Céu.
+20 Pois eu afirmo a vocês que só entrarão no Reino do Céu se forem mais fiéis em fazer a vontade de Deus do que os mestres da Lei e os fariseus.</div><div class="footer"><span>O Sermão do Monte</span><span>07</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>O tribunal de Deus</h2><div class="rule"></div><div class="copy compact">21 — Vocês ouviram o que foi dito aos seus antepassados: “Não mate. Quem matar será julgado.”
+22 Mas eu lhes digo que qualquer um que ficar com raiva do seu irmão será julgado. Quem disser ao seu irmão: “Você não vale nada” será julgado pelo tribunal. E quem chamar o seu irmão de idiota estará em perigo de ir para o fogo do inferno.</div><div class="footer"><span>O Sermão do Monte</span><span>08</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>O tribunal de Deus</h2><div class="rule"></div><div class="copy compact">23 Portanto, se você estiver oferecendo no altar a sua oferta a Deus e lembrar que o seu irmão tem alguma queixa contra você,
+24 deixe a sua oferta ali, na frente do altar, e vá logo fazer as pazes com o seu irmão. Depois volte e ofereça a sua oferta a Deus.
+25 — Se alguém fizer uma acusação contra você e levá-lo ao tribunal, entre em acordo com essa pessoa enquanto ainda é tempo, antes de chegarem lá. Porque, depois de chegarem ao tribunal, você será entregue ao juiz, o juiz o entregará ao carcereiro, e você será jogado na cadeia.
+26 Eu afirmo a você que isto é verdade: você não sairá dali enquanto não pagar a multa toda.</div><div class="footer"><span>O Sermão do Monte</span><span>09</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>O adultério</h2><div class="rule"></div><div class="copy compact">27 — Vocês ouviram o que foi dito: “Não cometa adultério.”
+28 Mas eu lhes digo: quem olhar para uma mulher e desejar possuí-la já cometeu adultério no seu coração.
+29 Portanto, se o seu olho direito faz com que você peque, arranque-o e jogue-o fora. Pois é melhor perder uma parte do seu corpo do que o corpo inteiro ser atirado no inferno.
+30 Se a sua mão direita faz com que você peque, corte-a e jogue-a fora. Pois é melhor perder uma parte do seu corpo do que o corpo inteiro ir para o inferno.</div><div class="footer"><span>O Sermão do Monte</span><span>10</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>O divórcio</h2><div class="rule"></div><div class="copy">31 — Foi dito também: “Quem mandar a sua esposa embora deverá dar a ela um documento de divórcio.”
+32 Mas eu lhes digo: todo homem que mandar a sua esposa embora, a não ser em caso de adultério, será culpado de fazer com que ela se torne adúltera, se ela casar de novo. E o homem que casar com ela também cometerá adultério.</div><div class="footer"><span>O Sermão do Monte</span><span>11</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>Os juramentos</h2><div class="rule"></div><div class="copy compact">33 — Vocês ouviram o que foi dito aos seus antepassados: “Não quebre a sua promessa, mas cumpra o que você jurou ao Senhor que ia fazer.”
+34 Mas eu lhes digo: não jurem de jeito nenhum. Não jurem pelo céu, pois é o trono de Deus;
+35 nem pela terra, pois é o estrado onde ele descansa os seus pés; nem por Jerusalém, pois é a cidade do grande Rei.
+36 Não jurem nem mesmo pela sua cabeça, pois vocês não podem fazer com que um só fio dos seus cabelos fique branco ou preto.
+37 Que o “sim” de vocês seja sim, e o “não”, não, pois qualquer coisa a mais que disserem vem do Maligno .</div><div class="footer"><span>O Sermão do Monte</span><span>12</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>A vingança</h2><div class="rule"></div><div class="copy compact">38 — Vocês ouviram o que foi dito: “Olho por olho, dente por dente.”
+39 Mas eu lhes digo: não se vinguem dos que fazem mal a vocês. Se alguém lhe der um tapa na cara, vire o outro lado para ele bater também.
+40 Se alguém processar você para tomar a sua túnica, deixe que leve também a capa.
+41 Se um dos soldados estrangeiros forçá-lo a carregar uma carga um quilômetro, carregue-a dois quilômetros.
+42 Se alguém lhe pedir alguma coisa, dê; e, se alguém lhe pedir emprestado, empreste.</div><div class="footer"><span>O Sermão do Monte</span><span>13</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>Amar os inimigos</h2><div class="rule"></div><div class="copy compact">43 — Vocês ouviram o que foi dito: “Ame os seus amigos e odeie os seus inimigos.”
+44 Mas eu lhes digo: amem os seus inimigos e orem pelos que perseguem vocês,
+45 para que vocês se tornem filhos do Pai de vocês, que está no céu. Porque ele faz com que o sol brilhe sobre os bons e sobre os maus e dá chuvas tanto para os que fazem o bem como para os que fazem o mal.</div><div class="footer"><span>O Sermão do Monte</span><span>14</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 5</p><h2>Amar os inimigos</h2><div class="rule"></div><div class="copy compact">46 Se vocês amam somente aqueles que os amam, por que esperam que Deus lhes dê alguma recompensa? Até os cobradores de impostos amam as pessoas que os amam!
+47 Se vocês falam somente com os seus amigos, o que é que estão fazendo de mais? Até os pagãos fazem isso!
+48 Portanto, sejam perfeitos, assim como é perfeito o Pai de vocês, que está no céu.</div><div class="footer"><span>O Sermão do Monte</span><span>15</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A caridade</h2><div class="rule"></div><div class="copy compact">1 — Tenham o cuidado de não praticarem os seus deveres religiosos em público a fim de serem vistos pelos outros. Se vocês agirem assim, não receberão nenhuma recompensa do Pai de vocês, que está no céu.
+2 — Quando você der alguma coisa a uma pessoa necessitada, não fique contando o que fez, como os hipócritas fazem nas sinagogas e nas ruas. Eles fazem isso para serem elogiados pelos outros. Eu afirmo a vocês que isto é verdade: eles já receberam a sua recompensa.</div><div class="footer"><span>O Sermão do Monte</span><span>16</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A caridade</h2><div class="rule"></div><div class="copy">3 Mas você, quando ajudar alguma pessoa necessitada, faça isso de tal modo que nem mesmo o seu amigo mais íntimo fique sabendo do que você fez.
+4 Isso deve ficar em segredo; e o seu Pai, que vê o que você faz em segredo, lhe dará a recompensa.</div><div class="footer"><span>O Sermão do Monte</span><span>17</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A oração</h2><div class="rule"></div><div class="copy compact">5 — Quando vocês orarem, não sejam como os hipócritas. Eles gostam de orar de pé nas sinagogas e nas esquinas das ruas para serem vistos pelos outros. Eu afirmo a vocês que isto é verdade: eles já receberam a sua recompensa.
+6 Mas você, quando orar, vá para o seu quarto, feche a porta e ore ao seu Pai, que não pode ser visto. E o seu Pai, que vê o que você faz em segredo, lhe dará a recompensa.</div><div class="footer"><span>O Sermão do Monte</span><span>18</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A oração</h2><div class="rule"></div><div class="copy compact">7 — Nas suas orações, não fiquem repetindo o que vocês já disseram, como fazem os pagãos. Eles pensam que Deus os ouvirá porque fazem orações compridas.
+8 Não sejam como eles, pois, antes de vocês pedirem, o Pai de vocês já sabe o que vocês precisam.</div><div class="footer"><span>O Sermão do Monte</span><span>19</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A oração</h2><div class="rule"></div><div class="copy compact">9 Portanto, orem assim: “Pai nosso, que estás no céu, que todos reconheçam que o teu nome é santo.
+10 Venha o teu Reino. Que a tua vontade seja feita aqui na terra como é feita no céu!
+11 Dá-nos hoje o alimento que precisamos.
+12 Perdoa as nossas ofensas como também nós perdoamos as pessoas que nos ofenderam.
+13 E não deixes que sejamos tentados, mas livra-nos do mal. [Pois teu é o Reino, o poder e a glória, para sempre. Amém!]”</div><div class="footer"><span>O Sermão do Monte</span><span>20</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A oração</h2><div class="rule"></div><div class="copy">14 — Porque, se vocês perdoarem as pessoas que ofenderem vocês, o Pai de vocês, que está no céu, também perdoará vocês.
+15 Mas, se não perdoarem essas pessoas, o Pai de vocês também não perdoará as ofensas de vocês.</div><div class="footer"><span>O Sermão do Monte</span><span>21</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>O jejum</h2><div class="rule"></div><div class="copy compact">16 — Quando vocês jejuarem, não façam uma cara triste como fazem os hipócritas, pois eles fazem isso para todos saberem que eles estão jejuando. Eu afirmo a vocês que isto é verdade: eles já receberam a sua recompensa.
+17 Mas você, quando jejuar, lave o rosto e penteie o cabelo
+18 para os outros não saberem que você está jejuando. E somente o seu Pai, que não pode ser visto, saberá que você está jejuando. E o seu Pai, que vê o que você faz em segredo, lhe dará a recompensa.</div><div class="footer"><span>O Sermão do Monte</span><span>22</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>Riquezas do céu</h2><div class="rule"></div><div class="copy">19 — Não ajuntem riquezas aqui na terra, onde as traças e a ferrugem destroem, e onde os ladrões arrombam e roubam.
+20 Pelo contrário, ajuntem riquezas no céu, onde as traças e a ferrugem não podem destruí-las, e os ladrões não podem arrombar e roubá-las.
+21 Pois onde estiverem as suas riquezas, aí estará o coração de vocês.</div><div class="footer"><span>O Sermão do Monte</span><span>23</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A riqueza é comer e vestir</h2><div class="rule"></div><div class="copy compact">24 — Um escravo não pode servir a dois donos ao mesmo tempo, pois vai rejeitar um e preferir o outro; ou será fiel a um e desprezará o outro. Vocês não podem servir a Deus e também servir ao dinheiro.
+25 — Por isso eu digo a vocês: não se preocupem com a comida e com a bebida que precisam para viver nem com a roupa que precisam para se vestir. Afinal, será que a vida não é mais importante do que a comida? E será que o corpo não é mais importante do que as roupas?</div><div class="footer"><span>O Sermão do Monte</span><span>24</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A riqueza é comer e vestir</h2><div class="rule"></div><div class="copy compact">26 Vejam os passarinhos que voam pelo céu: eles não semeiam, não colhem, nem guardam comida em depósitos. No entanto, o Pai de vocês, que está no céu, dá de comer a eles. Será que vocês não valem muito mais do que os passarinhos?
+27 E nenhum de vocês pode encompridar a sua vida, por mais que se preocupe com isso.
+28 — E por que vocês se preocupam com roupas? Vejam como crescem as flores do campo: elas não trabalham, nem fazem roupas para si mesmas.
+29 Mas eu afirmo a vocês que nem mesmo Salomão, sendo tão rico, usava roupas tão bonitas como essas flores.</div><div class="footer"><span>O Sermão do Monte</span><span>25</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A riqueza é comer e vestir</h2><div class="rule"></div><div class="copy compact">30 É Deus quem veste a erva do campo, que hoje dá flor e amanhã desaparece, queimada no forno. Então é claro que ele vestirá também vocês, que têm uma fé tão pequena!
+31 Portanto, não fiquem preocupados, perguntando: “Onde é que vamos arranjar comida?” ou “Onde é que vamos arranjar bebida?” ou “Onde é que vamos arranjar roupas?”</div><div class="footer"><span>O Sermão do Monte</span><span>26</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 6</p><h2>A riqueza é comer e vestir</h2><div class="rule"></div><div class="copy compact">32 Pois os pagãos é que estão sempre procurando essas coisas. O Pai de vocês, que está no céu, sabe que vocês precisam de tudo isso.
+33 Portanto, ponham em primeiro lugar na sua vida o Reino de Deus e aquilo que Deus quer, e ele lhes dará todas essas coisas.
+34 Por isso, não fiquem preocupados com o dia de amanhã, pois o dia de amanhã trará as suas próprias preocupações. Para cada dia bastam as suas próprias dificuldades.</div><div class="footer"><span>O Sermão do Monte</span><span>27</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>Não julgue os outros</h2><div class="rule"></div><div class="copy compact">1 — Não julguem os outros para vocês não serem julgados por Deus.
+2 Porque Deus julgará vocês do mesmo modo que vocês julgarem os outros e usará com vocês a mesma medida que vocês usarem para medir os outros.
+3 Por que é que você vê o cisco que está no olho do seu irmão e não repara na trave de madeira que está no seu próprio olho?
+4 Como é que você pode dizer ao seu irmão: “Me deixe tirar esse cisco do seu olho”, quando você está com uma trave no seu próprio olho?</div><div class="footer"><span>O Sermão do Monte</span><span>28</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>Não julgue os outros</h2><div class="rule"></div><div class="copy">5 Hipócrita! Tire primeiro a trave que está no seu olho e então poderá ver bem para tirar o cisco que está no olho do seu irmão.
+6 — Não deem para os cachorros o que é sagrado, pois eles se virarão contra vocês e os atacarão; não joguem as suas pérolas para os porcos, pois eles as pisarão.</div><div class="footer"><span>O Sermão do Monte</span><span>29</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>A bondade de Deus</h2><div class="rule"></div><div class="copy compact">7 — Peçam e vocês receberão; procurem e vocês acharão; batam, e a porta será aberta para vocês.
+8 Porque todos aqueles que pedem recebem; aqueles que procuram acham; e a porta será aberta para quem bate.
+9 Por acaso algum de vocês, que é pai, será capaz de dar uma pedra ao seu filho, quando ele pede pão?
+10 Ou lhe dará uma cobra, quando ele pede um peixe?</div><div class="footer"><span>O Sermão do Monte</span><span>30</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>A bondade de Deus</h2><div class="rule"></div><div class="copy">11 Vocês, mesmo sendo maus, sabem dar coisas boas aos seus filhos. Quanto mais o Pai de vocês, que está no céu, dará coisas boas aos que lhe pedirem!
+12 — Façam aos outros o que querem que eles façam a vocês; pois isso é o que querem dizer a Lei de Moisés e os ensinamentos dos Profetas.</div><div class="footer"><span>O Sermão do Monte</span><span>31</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>Os dois caminhos</h2><div class="rule"></div><div class="copy">13 - Entrem pela porta estreita porque a porta larga e o caminho fácil levam para o inferno, e há muitas pessoas que andam por esse caminho.
+14 - A porta estreita e o caminho difícil levam para a vida, e poucas pessoas encontram esse caminho.
+ESCOLHA DO CAMINHO:
+Estreito para o céu ou o largo para perdição.</div><div class="footer"><span>O Sermão do Monte</span><span>32</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>A árvore boa produz bons frutos</h2><div class="rule"></div><div class="copy compact">OS FALSOS PROFETAS
+15 - Cuidado com os falsos profetas! Eles chegam disfarçados de ovelhas, mas por dentro são lobos selvagens. 16 - Vocês os conhecerão pelo que eles fazem. Os espinheiros não dão uvas, e os pés de urtiga não dão figos. 17 - Assim, toda árvore boa dá frutas boas, e a árvore que não presta dá frutas ruins. 18 - A árvore boa não pode dar frutas ruins, e a árvore que não presta não pode dar frutas boas. 19 - Toda árvore que não dá frutas boas é cortada e jogada no fogo. 20 - Portanto, vocês conhecerão os falsos profetas pelas coisas que eles fazem</div><div class="footer"><span>O Sermão do Monte</span><span>33</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>Quem entra no Reino do Céu</h2><div class="rule"></div><div class="copy compact">21 — Não é toda pessoa que me chama de “Senhor, Senhor” que entrará no Reino do Céu, mas somente quem faz a vontade do meu Pai, que está no céu.
+22 Quando aquele dia chegar, muitas pessoas vão me dizer: “Senhor, Senhor, pelo poder do seu nome anunciamos a mensagem de Deus e pelo seu nome expulsamos demônios e fizemos muitos milagres!”
+23 Então eu direi claramente a essas pessoas: “Eu nunca conheci vocês! Afastem-se de mim, vocês que só fazem o mal!”</div><div class="footer"><span>O Sermão do Monte</span><span>34</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>Os dois alicerces</h2><div class="rule"></div><div class="copy compact">24 - Quem ouve esses meus ensinamentos e vive de acordo com eles é como um homem sábio que construiu a sua casa na rocha.
+25 - Caiu a chuva, vieram as enchentes, e o vento soprou com força contra aquela casa. Porém ela não caiu porque havia sido construída na rocha.
+26 - Quem ouve esses meus ensinamentos e não vive de acordo com eles é como um homem sem juízo que construiu a sua casa na areia.
+27 - Caiu a chuva, vieram as enchentes, e o vento soprou com força contra aquela casa. Ela caiu e ficou totalmente destruída.</div><div class="footer"><span>O Sermão do Monte</span><span>35</span></div></article>
+   <article class="slide"><p class="kicker">Mateus 7</p><h2>A autoridade de Deus</h2><div class="rule"></div><div class="copy">28 Quando Jesus acabou de falar, as multidões estavam admiradas com a sua maneira de ensinar.
+29 Ele não era como os mestres da Lei; pelo contrário, ensinava com a autoridade dele mesmo.</div><div class="footer"><span>O Sermão do Monte</span><span>36</span></div></article>
+   <article class="slide"><p class="kicker">O que eu devo fazer?</p><h2>Para seguir a Jesus?</h2><div class="rule"></div><div class="copy compact">O que eu devo fazer para seguir a Jesus? A bíblia nos diz em Mateus 16:24-25 o que fazer se quiser seguir a Jesus: “Se alguém quer ser meu seguidor, negue a si mesmo, tome sua cruz e siga-me. Se tentar se apegar à sua vida, a perderá. Mas, se abrir mão de sua vida por minha causa, a encontrará.”
+Se estiver disposto a dar este passo de fé faça esta oração de todo teu coração: "Senhor meu Deus eu entrego a minha vida ao Senhor, perdoa os meus pecados, te aceito como único é suficiente Salvador, escreve meu nome no livro da vida amém!”</div><div class="footer"><span>Mateus 16:24-25</span><span>37</span></div></article>
+  </div>
+ </section>
+ <nav class="controls" aria-label="Controles do carrossel">
+  <button id="prev" type="button" aria-label="Card anterior">← Anterior</button>
+  <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+  <span class="counter" id="counter" aria-live="polite">1 / 37</span>
+  <button id="next" type="button" aria-label="Próximo card">Próximo →</button>
+ </nav>
+ <p class="hint">Use as setas do teclado ou deslize para navegar · Formato 9:16</p>
+</main>
+<script>
+(()=>{
+ const track=document.getElementById('slides'), cards=[...track.children], total=cards.length;
+ const counter=document.getElementById('counter'),bar=document.getElementById('bar');
+ let index=0,startX=0,startY=0;
+ function go(n){index=Math.max(0,Math.min(total-1,n));track.style.transform=`translateX(-${index*100}%)`;counter.textContent=`${index+1} / ${total}`;bar.style.width=`${(index+1)/total*100}%`;document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===total-1}
+ document.getElementById('prev').addEventListener('click',()=>go(index-1));
+ document.getElementById('next').addEventListener('click',()=>go(index+1));
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(index+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(index-1)});
+ track.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+ track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(index+(dx<0?1:-1))},{passive:true});
+ go(0);
+})();
+</script>
+</body>
+</html>
