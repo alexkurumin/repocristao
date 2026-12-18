@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading and Studying the Bible</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#000;--fg:#fff;--muted:#aaa;--line:#333;--panel:#111;--panel2:#1a1a1a}
+  body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:28px 20px 10px;text-align:center}
+  header svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:1.5}
+  h1{font-size:clamp(22px,4vw,34px);letter-spacing:.5px;margin-top:8px}
+  .sub{color:var(--muted);font-size:14px;max-width:640px;margin:8px auto 0}
+  main{width:min(960px,94vw);margin:20px auto;flex:1}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1.4fr 1.6fr 1.6fr 1fr;gap:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr 1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+  select,input[type="date"],input[type="search"],textarea{width:100%;background:#000;color:#fff;border:1px solid #555;border-radius:9px;padding:11px 12px;font-size:16px;font-family:inherit}
+  select:focus,input:focus,textarea:focus{outline:2px solid #fff;outline-offset:1px}
+  input[type="date"]{color-scheme:dark}
+  textarea{min-height:220px;resize:vertical;margin-top:2px}
+  .notes-wrap{margin-top:14px}
+  .counter{text-align:right;color:var(--muted);font-size:12px;margin-top:5px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  button{background:#fff;color:#000;border:1px solid #fff;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:inherit}
+  button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  button.ghost{background:#000;color:#fff}
+  button:hover{opacity:.85}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .toolbar input[type="search"]{flex:1;min-width:200px}
+  .total{color:var(--muted);font-size:14px;white-space:nowrap}
+  .entry{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .entry-head{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+  .ref{font-size:16px;font-weight:700}
+  .date{color:var(--muted);font-size:13px;white-space:nowrap}
+  .notes{white-space:pre-wrap;word-break:break-word;color:#ccc;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .entry-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+  .entry-actions{display:flex;gap:6px}
+  .entry-actions button{padding:5px 11px;font-size:12px;border-radius:7px}
+  .multi{background:#000;border:1px solid #555;border-radius:9px;padding:10px;max-height:132px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+  .multi label{display:inline-flex;align-items:center;gap:5px;margin:0;padding:5px 9px;border:1px solid #444;border-radius:999px;color:#fff;font-size:14px;text-transform:none;letter-spacing:0;cursor:pointer;user-select:none}
+  .multi label:has(input:checked){background:#fff;color:#000;border-color:#fff;font-weight:700}
+  .multi input{accent-color:#000;width:15px;height:15px;cursor:pointer}
+  .multi-tools{display:flex;gap:12px;margin-top:6px}
+  .multi-tools button{background:none;border:none;color:var(--muted);padding:0;font-size:12px;font-weight:400;text-decoration:underline}
+  h2{font-size:19px;margin-bottom:4px}
+  .hint{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .scrollbox{max-height:430px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:#000;scrollbar-color:#666 #111;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+  @media(max-width:720px){.scrollbox{grid-template-columns:1fr}}
+  .scrollbox .empty{grid-column:1/-1}
+  .query-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:12px;align-items:end}
+  @media(max-width:820px){.query-grid{grid-template-columns:1fr 1fr}}
+  #exportModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px}
+  #exportModal.open{display:flex}
+  .modal-box{background:#111;color:#fff;border:1px solid #fff;border-radius:16px;padding:26px;width:min(430px,92vw);text-align:center}
+  .modal-box svg{width:42px;height:42px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .modal-box h2{margin:10px 0 8px}
+  .modal-box p{color:#ccc;font-size:15px}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .empty{text-align:center;color:var(--muted);padding:36px 16px;border:1px dashed #444;border-radius:14px}
+  .msg{display:none;border:1px solid #fff;border-radius:9px;padding:11px 14px;margin-bottom:14px;font-size:14px}
+  .msg.show{display:block}
+  footer{text-align:center;color:var(--muted);padding:22px 16px;font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-2-1.5-4.5-2-8-2v16c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V3c-3.5 0-6 .5-8 2z"/><path d="M12 5v16"/></svg>
+  <h1>Reading and Studying the Bible</h1>
+  <p class="sub">Controle de leitura e estudo. Os dados ficam salvos automaticamente neste navegador, então reload não apaga nada. Exporte o JSON como cópia de segurança e para continuar em outro lugar, importando esse mesmo JSON lá.</p>
+</header>
+
+<main>
+  <div class="msg" id="msg" role="status"></div>
+
+  <section class="card">
+    <form id="form" autocomplete="off">
+      <div class="grid">
+        <div>
+          <label for="book">Livro</label>
+          <select id="book" required></select>
+        </div>
+        <div>
+          <label>Capítulos (múltiplos)</label>
+          <div class="multi" id="chapter"></div>
+          <div class="multi-tools"><button type="button" data-all="chapter">Selecionar todos</button><button type="button" data-none="chapter">Limpar</button></div>
+        </div>
+        <div>
+          <label>Versículos (múltiplos)</label>
+          <div class="multi" id="verse"></div>
+          <div class="multi-tools"><button type="button" data-all="verse">Selecionar todos</button><button type="button" data-none="verse">Limpar</button></div>
+        </div>
+        <div>
+          <label for="date">Data da leitura/estudo</label>
+          <input type="date" id="date" required>
+        </div>
+      </div>
+
+      <div class="notes-wrap">
+        <label for="notes">Anotações</label>
+        <textarea id="notes" maxlength="50000" autocomplete="off" placeholder="Escreva aqui suas anotações de estudo..."></textarea>
+        <div class="counter"><span id="count">0</span> / 50000 caracteres</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="saveBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="saveLabel">Adicionar registro</span>
+        </button>
+        <button type="button" class="ghost" id="cancelEdit" hidden>Cancelar edição</button>
+        <button type="button" class="ghost" id="exportBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Exportar JSON
+        </button>
+        <button type="button" class="ghost" id="importBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Importar JSON
+        </button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Já lido até o momento</h2>
+    <p class="hint">Todos os registros, em ordem cronológica (do mais antigo para o mais recente). Dá para editar e excluir direto daqui.</p>
+    <div class="toolbar"><input type="search" id="search" placeholder="Buscar por livro ou anotação..."><span class="total" id="total">0 registro(s)</span></div>
+    <div class="scrollbox" id="list" tabindex="0"></div>
+  </section>
+  <section class="card">
+    <h2>Consultar por período ou data</h2>
+    <p class="hint">Informe uma data específica, ou um período (de / até). Resultado em ordem cronológica, com editar e excluir direto do resultado.</p>
+    <div class="query-grid">
+      <div><label for="queryDate">Data específica</label><input type="date" id="queryDate"></div>
+      <div><label for="queryFrom">De</label><input type="date" id="queryFrom"></div>
+      <div><label for="queryTo">Até</label><input type="date" id="queryTo"></div>
+      <button type="button" id="queryBtn">Listar</button>
+      <button type="button" class="ghost" id="queryClear">Limpar</button>
+    </div>
+    <p class="hint" id="queryInfo" style="margin:12px 0 8px"></p>
+    <div class="scrollbox" id="queryList" tabindex="0"></div>
+  </section>
+</main>
+
+<div id="exportModal" role="alertdialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-box">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+    <h2 id="exportModalTitle">Registro adicionado!</h2>
+    <p>Para continuar, é obrigatório <strong>exportar o JSON</strong> agora, como cópia de segurança e para continuar em outro lugar. Não há outra opção.</p>
+    <div class="modal-actions"><button type="button" id="modalExportBtn">Exportar JSON</button></div>
+  </div>
+</div>
+
+<footer>2026/2026 - by Alex Moreira</footer>
+
+<script>
+"use strict";
+
+/* Livro: [nome, numero de capitulos] */
+var OLD_TESTAMENT = [
+  ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],
+  ["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],
+  ["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],
+  ["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],
+  ["Eclesiastes",12],["Cânticos",8],["Isaías",66],["Jeremias",52],["Lamentações",5],
+  ["Ezequiel",48],["Daniel",12],["Oseias",14],["Joel",3],["Amós",9],
+  ["Obadias",1],["Jonas",4],["Miqueias",7],["Naum",3],["Habacuque",3],
+  ["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4]
+];
+var NEW_TESTAMENT = [
+  ["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],
+  ["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],
+  ["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],
+  ["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],
+  ["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],
+  ["3 João",1],["Judas",1],["Apocalipse",22]
+];
+var BOOKS = OLD_TESTAMENT.concat(NEW_TESTAMENT);
+var MAX_VERSE = 176; /* Salmos 119, o capitulo mais longo */
+
+var entries = [];
+var STORAGE_KEY = "reading-and-studying-the-bible";
+function saveLocal(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({app:"Reading and Studying the Bible",version:1,savedAt:new Date().toISOString(),entries:entries}));}catch(err){}}
+function normalizeEntries(list){return list.filter(function(e){return e&&e.book;}).map(function(e,i){return{id:e.id||("imp"+i+Date.now().toString(36)),book:String(e.book),chapters:Array.isArray(e.chapters)?e.chapters.map(Number):[Number(e.chapter)||1],verses:Array.isArray(e.verses)?e.verses.map(Number):[Number(e.verse)||1],date:e.date||todayISO(),notes:String(e.notes||"")};});}
+function loadLocal(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return 0;var parsed=JSON.parse(raw);var list=Array.isArray(parsed)?parsed:parsed.entries;if(!Array.isArray(list))return 0;entries=normalizeEntries(list);return entries.length;}catch(err){return 0;}}
+var editingId = null;
+
+var bookEl = document.getElementById("book");
+var chapterEl = document.getElementById("chapter");
+var verseEl = document.getElementById("verse");
+var dateEl = document.getElementById("date");
+var notesEl = document.getElementById("notes");
+var listEl = document.getElementById("list");
+var msgEl = document.getElementById("msg");
+
+function showMsg(text) {
+  msgEl.textContent = text;
+  msgEl.classList.add("show");
+  clearTimeout(showMsg._t);
+  showMsg._t = setTimeout(function () { msgEl.classList.remove("show"); }, 5000);
+}
+
+function fillMulti(el, max, selected) {
+  var sel = Array.isArray(selected) ? selected : [selected || 1];
+  el.innerHTML = "";
+  for (var i = 1; i <= max; i++) {
+    var lab = document.createElement("label");
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = i; cb.checked = sel.indexOf(i) !== -1;
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(i)); el.appendChild(lab);
+  }
+}
+function getSelected(el) {
+  return Array.prototype.slice.call(el.querySelectorAll("input:checked"))
+    .map(function (cb) { return Number(cb.value); }).sort(function (a, b) { return a - b; });
+}
+function formatRange(nums) {
+  if (!nums || !nums.length) return "-";
+  var parts = [], start = nums[0], prev = nums[0];
+  for (var i = 1; i <= nums.length; i++) {
+    if (nums[i] === prev + 1) { prev = nums[i]; continue; }
+    parts.push(start === prev ? String(start) : start + "-" + prev);
+    start = prev = nums[i];
+  }
+  return parts.join(", ");
+}
+function byDateAsc(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
+function entryHtml(e) {
+  return '<article class="entry"><div class="entry-head"><span class="ref">' + escapeHtml(e.book) +
+    " cap. " + formatRange(e.chapters) + " : vers. " + formatRange(e.verses) + "</span></div>" +
+    (e.notes ? '<p class="notes" title="' + escapeHtml(e.notes) + '">' + escapeHtml(e.notes) + "</p>" : "") +
+    '<div class="entry-foot"><span class="date">' + formatDate(e.date) + '</span><span class="entry-actions">' +
+    '<button type="button" class="ghost" data-edit="' + e.id + '">Editar</button>' +
+    '<button type="button" class="ghost" data-del="' + e.id + '">Excluir</button></span></div></article>';
+}
+
+function chaptersOf(bookName) {
+  for (var i = 0; i < BOOKS.length; i++) {
+    if (BOOKS[i][0] === bookName) return BOOKS[i][1];
+  }
+  return 1;
+}
+
+function buildBooks() {
+  [["Antigo Testamento", OLD_TESTAMENT], ["Novo Testamento", NEW_TESTAMENT]].forEach(function (group) {
+    var og = document.createElement("optgroup");
+    og.label = group[0];
+    group[1].forEach(function (b) {
+      var opt = document.createElement("option");
+      opt.value = b[0];
+      opt.textContent = b[0];
+      og.appendChild(opt);
+    });
+    bookEl.appendChild(og);
+  });
+}
+
+function todayISO() {
+  var d = new Date();
+  var m = String(d.getMonth() + 1).padStart(2, "0");
+  var day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+
+function formatDate(iso) {
+  var p = String(iso).split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function render() {
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  var visible = entries.slice().sort(byDateAsc).filter(function (e) {
+    return !q || e.book.toLowerCase().indexOf(q) !== -1 || (e.notes || "").toLowerCase().indexOf(q) !== -1;
+  });
+  document.getElementById("total").textContent = entries.length + " registro(s)";
+  listEl.innerHTML = visible.length ? visible.map(entryHtml).join("")
+    : '<div class="empty">' + (entries.length ? "Nenhum registro encontrado para essa busca." : "Nenhum registro ainda. Adicione o primeiro acima ou importe um JSON.") + "</div>";
+  renderQuery();
+}
+function renderQuery() {
+  var specific = document.getElementById("queryDate").value;
+  var from = document.getElementById("queryFrom").value;
+  var to = document.getElementById("queryTo").value;
+  var box = document.getElementById("queryList"), info = document.getElementById("queryInfo");
+  if (!specific && !from && !to) {
+    info.textContent = "Nenhuma consulta feita ainda.";
+    box.innerHTML = '<div class="empty">Escolha uma data ou um período acima e clique em Listar.</div>';
+    return;
+  }
+  var result = entries.slice().sort(byDateAsc).filter(function (e) {
+    if (specific) return e.date === specific;
+    if (from && e.date < from) return false;
+    if (to && e.date > to) return false;
+    return true;
+  });
+  info.textContent = (specific ? "Lido em " + formatDate(specific)
+    : "Lido " + (from ? "de " + formatDate(from) + " " : "") + (to ? "até " + formatDate(to) : ""))
+    + ": " + result.length + " registro(s), em ordem cronológica.";
+  box.innerHTML = result.length ? result.map(entryHtml).join("") : '<div class="empty">Nada lido nesse período/data.</div>';
+}
+function resetForm() {
+  editingId = null;
+  document.getElementById("saveLabel").textContent = "Adicionar registro";
+  document.getElementById("cancelEdit").hidden = true;
+  notesEl.value = "";
+  document.getElementById("count").textContent = "0";
+  dateEl.value = todayISO();
+}
+
+bookEl.addEventListener("change", function () {
+  fillMulti(chapterEl, chaptersOf(bookEl.value), [1]);
+  fillMulti(verseEl, MAX_VERSE, [1]);
+});
+document.querySelectorAll("[data-all],[data-none]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var box = document.getElementById(btn.getAttribute("data-all") || btn.getAttribute("data-none"));
+    var check = btn.hasAttribute("data-all");
+    box.querySelectorAll("input").forEach(function (cb) { cb.checked = check; });
+  });
+});
+document.getElementById("queryBtn").addEventListener("click", renderQuery);
+["queryDate","queryFrom","queryTo"].forEach(function (id) {
+  document.getElementById(id).addEventListener("change", renderQuery);
+});
+document.getElementById("queryClear").addEventListener("click", function () {
+  ["queryDate","queryFrom","queryTo"].forEach(function (id) { document.getElementById(id).value = ""; });
+  renderQuery();
+});
+
+notesEl.addEventListener("input", function () {
+  document.getElementById("count").textContent = notesEl.value.length;
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("cancelEdit").addEventListener("click", resetForm);
+
+document.getElementById("form").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var chapters = getSelected(chapterEl), verses = getSelected(verseEl);
+  if (!chapters.length || !verses.length) { showMsg("Selecione pelo menos um capítulo e um versículo."); return; }
+  var wasEditing = !!editingId;
+  var data = { book: bookEl.value, chapters: chapters, verses: verses,
+    date: dateEl.value || todayISO(),
+    notes: notesEl.value
+  };
+  if (editingId) {
+    entries = entries.map(function (e) {
+      return e.id === editingId ? Object.assign({ id: e.id }, data) : e;
+    });
+    showMsg("Registro atualizado. Exporte o JSON para guardar a alteração.");
+  } else {
+    data.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    entries.push(data);
+    showMsg("Registro adicionado. Exporte o JSON para guardar.");
+  }
+  saveLocal(); resetForm(); render();
+  openExportModal(wasEditing ? "Registro atualizado!" : "Registro adicionado!");
+});
+function handleEntryClick(ev) {
+  var editId = ev.target.getAttribute("data-edit");
+  var delId = ev.target.getAttribute("data-del");
+  if (editId) {
+    var e = entries.find(function (x) { return x.id === editId; });
+    if (!e) return;
+    editingId = e.id;
+    bookEl.value = e.book;
+    fillMulti(chapterEl, chaptersOf(e.book), e.chapters);
+    fillMulti(verseEl, MAX_VERSE, e.verses);
+    dateEl.value = e.date;
+    notesEl.value = e.notes || "";
+    document.getElementById("count").textContent = notesEl.value.length;
+    document.getElementById("saveLabel").textContent = "Salvar alterações";
+    document.getElementById("cancelEdit").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (delId) {
+    if (!confirm("Excluir este registro?")) return;
+    entries = entries.filter(function (x) { return x.id !== delId; });
+    resetForm(); saveLocal(); render();
+    showMsg("Registro excluído. Exporte o JSON para guardar a alteração.");
+    openExportModal("Registro excluído!");
+  }
+}
+listEl.addEventListener("click", handleEntryClick);
+document.getElementById("queryList").addEventListener("click", handleEntryClick);
+
+/* Exportar: gera o JSON atualizado para download */
+function exportJSON() {
+  var payload = {
+    app: "Reading and Studying the Bible",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    entries: entries
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "reading-and-studying-the-bible.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  showMsg("JSON exportado com " + entries.length + " registro(s).");
+}
+document.getElementById("exportBtn").addEventListener("click", exportJSON);
+var exportModal = document.getElementById("exportModal");
+function openExportModal(title) {
+  document.getElementById("exportModalTitle").textContent = title || "Registro adicionado!";
+  exportModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalExportBtn").focus();
+}
+function closeExportModal() {
+  exportModal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("modalExportBtn").addEventListener("click", function () {
+  closeExportModal(); exportJSON();
+});
+
+/* Importar: upload do JSON para atualizar neste novo local */
+var fileInput = document.getElementById("fileInput");
+document.getElementById("importBtn").addEventListener("click", function () { fileInput.click(); });
+fileInput.addEventListener("change", function () {
+  var file = fileInput.files[0];
+  fileInput.value = "";
+  if (!file) return;
+  if (entries.length && !confirm("Importar vai substituir os registros atuais da tela. Continuar?")) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var parsed = JSON.parse(reader.result);
+      var list = Array.isArray(parsed) ? parsed : parsed.entries;
+      if (!Array.isArray(list)) throw new Error("formato");
+      entries = normalizeEntries(list);
+      saveLocal();
+      resetForm();
+      render();
+      showMsg("JSON importado: " + entries.length + " registro(s) carregado(s).");
+    } catch (err) {
+      showMsg("Arquivo inválido. Selecione um JSON exportado por este app.");
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* Inicializacao */
+buildBooks();
+fillMulti(chapterEl, chaptersOf(bookEl.value), [1]);
+fillMulti(verseEl, MAX_VERSE, [1]);
+dateEl.value = todayISO();
+notesEl.value = "";
+document.getElementById("count").textContent = "0";
+var restored = loadLocal();
+render();
+if (restored) showMsg(restored + " registro(s) restaurado(s) automaticamente.");
+</script>
+</body>
+</html>
