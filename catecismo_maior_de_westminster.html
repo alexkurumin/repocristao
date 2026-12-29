@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catecismo Maior de Westminster</title>
+  <!-- Fontes elegantes para leitura confortável -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       VARIÁVEIS DE TEMA (Claro & Escuro)
+       ========================================= */
+    :root {
+      --bg-page: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #E2E8F0;
+      --text-primary: #1A1A1A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #334155;        /* Azul-ardósia / chumbo discreto */
+      --accent-hover: #1E293B;
+      --accent-soft: #E2E8F0;
+      --border: #E5E7EB;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
+      --font-body-size: 18px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --radius: 12px;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0F1115;
+      --bg-surface: #171A21;
+      --bg-subtle: #222732;
+      --bg-hover: #2E3442;
+      --text-primary: #F3F4F6;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #94A3B8;
+      --accent-hover: #CBD5E1;
+      --accent-soft: #262C3A;
+      --border: #262C36;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* =========================================
+       RESET & BASE
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden; /* Evita rolagem infinita na página principal */
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* =========================================
+       LAYOUT PRINCIPAL (SPA EM TELA ÚNICA)
+       ========================================= */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Cabeçalho minimalista */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    @media (min-width: 768px) {
+      .header {
+        padding: 0.85rem 1.75rem;
+      }
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand {
+        font-size: 1.1rem;
+      }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 0.65rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-label {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .btn-label {
+        display: inline;
+      }
+    }
+
+    /* Barra de progresso discreta */
+    .progress-track {
+      flex-shrink: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0.9%;
+      background-color: var(--accent);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Área central de leitura */
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto; /* Permite rolar apenas internamente se uma resposta for muito longa */
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 768px) {
+      .main {
+        padding: 2rem;
+      }
+    }
+
+    /* Cartão de leitura */
+    .card {
+      width: 100%;
+      max-width: 740px;
+      margin: auto 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      transition: background-color var(--transition), border-color var(--transition), opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 2.5rem 2.75rem;
+      }
+    }
+
+    .card.is-changing {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+      gap: 0.5rem;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .q-section-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: calc(var(--font-body-size) * 1.25);
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-primary);
+      margin-bottom: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background-color: var(--border);
+      margin-bottom: 1.35rem;
+      border-radius: 2px;
+    }
+
+    .answer-text {
+      font-size: var(--font-body-size);
+      line-height: 1.72;
+      color: var(--text-primary);
+    }
+
+    .answer-text p + p {
+      margin-top: 0.9rem;
+    }
+
+    .answer-sublist {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-left: 0.25rem;
+    }
+
+    .answer-subitem {
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .refs-box {
+      margin-top: 1.65rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .refs-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .refs-text {
+      font-size: calc(var(--font-body-size) * 0.85);
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Rodapé fixo de navegação */
+    .footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        padding: 0.85rem 1.75rem;
+      }
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 1.1rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), opacity var(--transition);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .jump-select {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.3rem 0.45rem;
+      cursor: pointer;
+    }
+
+    .jump-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* =========================================
+       GAVETA / MODAL DE ÍNDICE (1 a 111)
+       ========================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 380px;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 50;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .drawer-search {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 0.9rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background-color: var(--bg-surface);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.5rem;
+      list-style: none;
+    }
+
+    .drawer-item a {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.7rem 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      line-height: 1.4;
+      transition: background-color var(--transition);
+    }
+
+    .drawer-item a:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .drawer-item a.active {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .drawer-num {
+      flex-shrink: 0;
+      width: 28px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+      text-align: right;
+    }
+
+    .empty-state {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Ícones SVG utilitários */
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div class="header-left">
+        <button id="openIndexBtn" class="icon-btn" type="button" aria-label="Abrir índice de perguntas" title="Índice (1 a 111)">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <span class="btn-label">Índice</span>
+        </button>
+        <h1 class="brand">Catecismo Maior de Westminster</h1>
+      </div>
+      <div class="header-controls">
+        <button id="fontDecBtn" class="icon-btn" type="button" aria-label="Diminuir fonte" title="Diminuir fonte">A-</button>
+        <button id="fontIncBtn" class="icon-btn" type="button" aria-label="Aumentar fonte" title="Aumentar fonte">A+</button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg id="themeIcon" class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de progresso -->
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <!-- Área principal de leitura (uma pergunta por vez) -->
+    <main id="mainArea" class="main">
+      <article id="card" class="card" aria-live="polite">
+        <div class="card-meta">
+          <span id="qBadge" class="q-badge">Pergunta 1</span>
+          <span id="qHint" class="q-section-hint">de 111</span>
+        </div>
+        <h2 id="qText" class="question-text"></h2>
+        <div class="divider"></div>
+        <div id="aText" class="answer-text"></div>
+        <div id="refsBox" class="refs-box">
+          <span class="refs-label">Referências Bíblicas</span>
+          <p id="refsText" class="refs-text"></p>
+        </div>
+      </article>
+    </main>
+
+    <!-- Rodapé de navegação -->
+    <footer class="footer">
+      <button id="prevBtn" class="nav-btn" type="button" aria-label="Pergunta anterior">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Anterior</span>
+      </button>
+
+      <div class="nav-status">
+        <label for="jumpSelect" class="btn-label">Pergunta</label>
+        <select id="jumpSelect" class="jump-select" aria-label="Ir para pergunta"></select>
+        <span>de 111</span>
+      </div>
+
+      <button id="nextBtn" class="nav-btn" type="button" aria-label="Próxima pergunta">
+        <span>Próxima</span>
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Gaveta lateral do Índice -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Índice do Catecismo" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Índice (1–111)</h2>
+      <button id="closeIndexBtn" class="icon-btn" type="button" aria-label="Fechar índice">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-search">
+      <input id="searchInput" class="search-input" type="search" placeholder="Buscar por número ou palavra-chave..." autocomplete="off" />
+    </div>
+    <ul id="drawerList" class="drawer-list"></ul>
+  </aside>
+
+  <script>
+    /* =====================================================================
+       DADOS DO CATECISMO MAIOR DE WESTMINSTER (Perguntas 1 a 111 na íntegra)
+       ===================================================================== */
+    const CATECISMO = [
+      {
+        n: 1,
+        q: "Qual é o fim supremo e principal do homem?",
+        a: "Resposta. 0 fim supremo e principal do homem e glorificar a Deus e gozá -lo para sempre.",
+        r: "Rom. 11:36; 1 Cor. 10:31; Sal. 73:24-26; João 17:22-24."
+      },
+      {
+        n: 2,
+        q: "Donde se infere que há um Deus?",
+        a: "A própria luz da natureza no espírito do homem e as obras de Deus claramente manifestam que existe um Deus; porém só a sua Palavra e o seu Espírito o revelam de um modo suficiente e eficazmente aos homens para a sua salvação",
+        r: "Rom. 1:19-20; 1 Cor. 2:9-10: II Tim. 3,15-17."
+      },
+      {
+        n: 3,
+        q: "Que é a Palavra de Deus?",
+        a: "As Escrituras Sagradas, o Velho e o Novo Testamento, são a Palavra de Deus, a única regra de fé e prática.",
+        r: "II Tim. 3:16; 11 Pedro 1:19 21; Isa. 8:20; Luc. 16:29, 31; Gal. 1:8-9."
+      },
+      {
+        n: 4,
+        q: "Como se demonstra que as Escrituras são a Palavra de Deus?",
+        a: "Demonstra-se que as Escrituras são a Palavra de Deus - pela majestade e pureza do seu conteúdo, pela harmonia de todas as suas partes, e pelo propósito do seu conjunto, que é dar toda a glória a Deus; pela sua luz e pelo poder que possuem para convencer e converter os pecadores e para edificar e confortar os crentes para a salvação. O Espírito de Deus, porém, dando testemunho, pelas Escrituras e juntamente com elas no coração do homem, é o único capaz de completamente persuadi-lo de que elas são realmente a Palavra de Deus.",
+        r: "Os. 8:12; 1 Cor. 2:6 -7; Sal. 119:18, 129, 140; Sal. 12:6; Luc. 24:27; At. 10:43 e 26;22; Rom, 16:25-27; At. 28:28; Heb. 4:12; Tiago 1:18; Sal. 19:7 -9; Rom. 15:4: At 20:32; João 16:13-14."
+      },
+      {
+        n: 5,
+        q: "Que é o que as Escrituras principalmente ensinam?",
+        a: "As Escrituras ensinam principalmente o que o homem deve crer acerca de Deus e o dever que Deus requer do homem.",
+        r: "João 20:31; 11 Tim. 1:13."
+      },
+      {
+        n: 6,
+        q: "Que revelam as Escrituras acerca de Deus?",
+        a: "As Escrituras revelam o que Deus é, quantas pessoas há na Divindade, os seus decretos e como Ele os executa.",
+        r: "Mas. 3:16-17; Isa. 46:9-10; At. 4:27-28,"
+      },
+      {
+        n: 7,
+        q: "Quem é Deus?",
+        a: "Deus é espírito, em si e por si infinito em seu ser, glória, bem -aventurança e perfeição; todo - suficiente, eterno, imutável, insondável, onipresente, infinito em poder, sabedoria, santidade, justiça, misericórdia e clemência, longânimo e cheio de bondade e verdade.",
+        r: "João 4:24; Exo. 3:14; Job. 11:7 -9; At. 5:2; I Tim. 6:15; Mat. 5:48; Rom. 11:35 -36 Sal. 90:2 -145:3 e 139:1, 2, 7; Mal. 2:6; Apoc. 4:8; Heb. 4:13; Rom. 16:27; Isa. 6:3; Deut. 32:4; Exo. 34:6."
+      },
+      {
+        n: 8,
+        q: "Há mais que um Deus?",
+        a: "Há um só Deus, o Deus vivo e verdadeiro.",
+        r: "Deut. 6:4: Jer. 10:10; 1 Cor. 8:4."
+      },
+      {
+        n: 9,
+        q: "Quantas pessoas há na Divindade?",
+        a: "Há t rês pessoas na Divindade: o Pai, o Filho e o Espírito Santo; estas três pessoas são um só Deus verdadeiro e eterno, da mesma substância, iguais em poder e glória, embora distintas pelas suas propriedades pessoais.",
+        r: "Mat. 3:16-17, e 28:19; 11 Cor. 13:14; João 10:30."
+      },
+      {
+        n: 10,
+        q: "Quais são as propriedades pessoais das três pessoas da Divindade?",
+        a: "O Pai gerou o Filho, o Filho foi gerado pelo Pai, e o Espírito Santo procede do Pai e do Filho, desde toda à eternidade.",
+        r: "Heb. 1:5-6; João 1:14 e 15:26; Gal. 4:6."
+      },
+      {
+        n: 11,
+        q: "Donde se infere que o Filho e o Espírito Santo são Deus, iguais ao Pai?",
+        a: "As Escrituras revelam que o Filho e o Espírito Santo são Deus igualmente com o Pai, atribuindo-lhes os mesmos nomes, atributos, obras e culto que só a Deus pertencem.",
+        r: "Jer. 23:6; Isa. 6: 3, 5, 8; João 12:41; At. 28:25; 1 João 5:20; Sal. 45:6; At. 5:3 -4; João 1:1; Isa. 9:6; João 2:24 -25; 1 Cor. 2:10 -11; Col. 1:16; Gen. 1:2; Mat. 28:19; 11 Cor. 13:14."
+      },
+      {
+        n: 12,
+        q: "Que são os decretos de Deus?",
+        a: "Os decretos de Deus são os atos sábios, livres e santo s do conselho da sua vontade, pelos quais, desde toda a eternidade, Ele, para a sua própria glória, imutavelmente predestinou tudo o que acontece, especialmente com referência aos anjos e ,os homens.",
+        r: "Isa. 45:6-7; Ef. 1:11; Rom. 11:33; Sal. 33:11: Ef. 1:4; Rom. 9:22-23."
+      },
+      {
+        n: 13,
+        q: "Que decretou Deus especialmente com referência aos anjos e aos homens?",
+        a: "Deus, por um decreto eterno e imutável, unicamente do seu amor e para patentear a sua gloriosa graça, que tinha de ser manifestada em tempo devido, elegeu alguns anjos para a glória, e, em Cristo, escolheu alguns homens para a vida eterna e os meios para consegui -la; e também, segundo o seu soberano poder e o conselho inescrutável da sua própria vontade (pela qual Ele concede, ou não, os seus favores conforme lhe a praz), deixou e predestinou os mais à desonra e à ira, que lhes serão infligidas por causa dos seus pecados, para patentear a glória da sua justiça.",
+        r: "I Tim. 5:21; Ef. 2A0; II Tess. 2:13 -14; 1 Pedro 1:2; Rom. 9:17 -18, 21-22; Judas 4; Mat. 11:25-26."
+      },
+      {
+        n: 14,
+        q: "Como executa Deus os seus decretos?",
+        a: "Deus executa os seus decretos nas obras da criação e da providência, segundo a sua presciência infalível e o livre e imutável conselho da rua vontade.",
+        r: "Dan. 4:35; Ef. 1:11."
+      },
+      {
+        n: 15,
+        q: "Que é a obra da criação?",
+        a: "A obra da cria ção é aquela pela qual Deus, pela palavra do seu poder, fez do nada o mundo, e tudo quanto nele há, para si no espaço de seis dias, e tudo muito bom.",
+        r: "Gen. 1: Heb. 11:3; Apoc. 4:11; Rom. 11:36."
+      },
+      {
+        n: 16,
+        q: "Como criou Deus os anjos?",
+        a: "Deus criou todos os anjos co mo espíritos imortais, santos, poderosos e excelentes em conhecimento, para executarem os seus mandamentos e louvarem o seu nome, todavia sujeitos à mudança.",
+        r: "Col. 1:16; Mat. 22:30; Luc. 20:36; Mat. 25:31, e 24:36; 1 Pedro 1:12; 11 Tess. 1:7, Sal. 91:11-12; Mat. 13:39; Sal. 103:20-21; 11 Pedro 2:4."
+      },
+      {
+        n: 17,
+        q: "Como criou Deus o homem?",
+        a: "Depois de ter feito todas as mais criaturas, Deus criou o homem, macho e fêmea; formou -o do pó, e a mulher da costela do homem; dotou -os de almas viventes, racionais e imortais; f ê-los conforme a sua própria imagem, em conhecimento, retidão e santidade, tendo a lei de Deus escrita em seus corações e poder para a cumprir, com domínio sobre as criaturas, contudo sujeitos a cair.",
+        r: "Gen. 1:7, e 2:7, 32 e 1:26; Mat. 19:4; Ecl. 12:9; Mat. 10:28; Col. 3:10; Ef. 4:24; Rom. 2:14-15; Gen. 3:6, e 1:28, 3:1-19."
+      },
+      {
+        n: 18,
+        q: "Quais são as obras da providência de Deus?",
+        a: "As obras da providência de Deus são a sua mui santa, sábia e poderosa maneira de preservar e governar todas as suas criaturas e todas as suas ações, para a sua própria glória.",
+        r: "Lev. 21:8; Sal. 104:24: Isa. 92:29; Ne. 9:6; Heb. 1:3; Sal. 103:19; Mat. 10:29 -30; Gen. 45:7; Rom. 11:36; Isa. 63:14."
+      },
+      {
+        n: 19,
+        q: "Qual é a providência de Deus para com os anjos?",
+        a: "Deus, pela sua providência, permitiu que alguns dos anjos, voluntária e irremediavelmente, caíssem em pecado e perdição, limitando e ordenando isso, como todos os pecados deles, para a sua própria glória; e estabeleceu os mais em santidade e felicidade, empregando -os todos, conforme lhe apraz, na administração do seu poder, misericórdia e justiça.",
+        r: "Judas 6; Luc. 10:17; Mar. 8:38; 1 Tim. 5:21; Heb. 12:22; Sal. 103:20; Heb. 1:14."
+      },
+      {
+        n: 20,
+        q: "Qual foi a providência de Deus para com o homem no estado em que ele foi criado?",
+        a: "A providência de Deus para com o homem no estado em que ele foi criado consistiu em colocá -lo no Paraíso, designando -o para o cultivar, dando -lhe liberdade para comer do fruto da terra; pondo as criaturas sob o seu domínio; e ordenando o matrimônio para o seu auxílio; em conceder -lhe com unhão com Deus, instituindo o dia de descanso, entrando em um pacto de vida com ele, sob a condição de obediência pessoal, perfeita e perpetua, da qual a árvore da vida era um penhor, e proibindo -lhe comer da árvore da ciência do bem e do mal sob pena de morte.",
+        r: "Gen. 1:28, e 21:15-16, e 1:26, e 3:8, e 2:3, Exo. 20:11; Gal. 3:12; Gen. 2:9, 16-17."
+      },
+      {
+        n: 21,
+        q: "Continuou o homem no estado em que Deus o criou no princípio?",
+        a: "Nossos primeiros pais, sendo deixados à liberdade da sua própria vontade, pela tentação de Sat anás transgrediram o mandamento de Deus, comendo do fruto proibido, e por isso caíram do estado de inocência em que foram criados.",
+        r: "Gen. 3:6-8, 13."
+      },
+      {
+        n: 22,
+        q: "Caiu todo o gênero humano na primeira transgressão?",
+        a: "O pacto sendo feito com Adão, como representante , não para si somente, mas para toda a sua posteridade, todo o gênero humano, descendendo dele por geração ordinária, pecou nele e caiu com ele na primeira transgressão.",
+        r: "At. 17:26; Gen. 2:17."
+      },
+      {
+        n: 23,
+        q: "A que estado ficou reduzido o gênero humano por essa queda?",
+        a: "Essa queda reduziu o gênero humano a um estado de pecado e miséria.",
+        r: "Rom. 5:12; Gal. 3:10."
+      },
+      {
+        n: 24,
+        q: "Que é pecado?",
+        a: "Pecado é qualquer falta de conformidade com a lei de Deus, ou a transgressão de qualquer lei por Ele dada como regra, à criatura racional.",
+        r: "Rom. 3:23; 1 João 3:4; Gal. 3:10-12."
+      },
+      {
+        n: 25,
+        q: "Em que consiste o pecado desse estado em que o homem caiu?",
+        a: "O pecado desse estado em que o homem caiu consiste na culpa do primeiro pecado de Adão, na falta de retidão na qual este foi criado e na corrupção da sua natureza pela qual se tornou inteiramente indisposto, incapaz e oposto a todo o bem espiritual e inclinado a todo o mal, e isso continuamente: o que geralmente se chama pecado original, do qual precedem todas as transgressões atuais.",
+        r: "Rom. 5:12, 19 e 5 :6, e 3:10 -12; Ef. 2:3; Rom.8:7 -8; Gen. 6:1; Tiago 1:14 -15; Mat. 15:19."
+      },
+      {
+        n: 26,
+        q: "Como é o pecado original transmitido de nossos primeiros pais à sua posteridade?",
+        a: "O pecado original é transmitido de nossos primeiros pais à sua posteridade por geração natural, de maneira que todos os que assim procedem deles são concebidos e nascidos em pecado.",
+        r: "Sal 51:15; João 3:6."
+      },
+      {
+        n: 27,
+        q: "Qual é a miséria que a queda trouxe sobre o gênero humano?",
+        a: "A queda trouxe sobre o gênero humano a perda da comunhão com Deus, o seu desagrado e maldição; de modo que somos por natureza filhos da ira, escravos de Satanás e justamente expostos a todas as punições, neste mundo e no vindouro.",
+        r: "Gen. 3:8, 24; Ef. 2:2 -3; 11 Tim. 2:26; Luc. 11:21 -22; Heb. 2:14; Lam. 3:39; Rom. 6:23; Mat. 25:41, 46."
+      },
+      {
+        n: 28,
+        q: "Quais são as punições do pecado neste mundo?",
+        a: "As punições do pecado neste mundo são: ou interiores, como cegueira do entendimento, sentimentos depravados, fortes ilusões, dureza de coração, remorso na consciência e afetos baixos; ou exteriores como a maldição de Deus sobre as criaturas por nossa causa e todos os outros males que caem sobre nós em nossos corpos, nossos bens, relações e empregos -juntamente com a morte.",
+        r: "Ef. 4:18; Rom, 1:28; 11 Tess. 2:11; Rom. 2:5; Isa. 33:14; Rom. 1:26; Gen. 3:17; Deu t. 28:15; Rom. 6:21, 23."
+      },
+      {
+        n: 29,
+        q: "Quais são as punições do pecado no mundo vindouro?",
+        a: "As punições do pecado no mundo vindouro são a separação eterna da presença consoladora de Deus e os tormentos mais penosos na alma e no corpo, sem intermissão, no fogo do inferno para sempre",
+        r: "II Tess. 1:9; Mar. 9:47-48: Luc. 16:24, 26; Apoc. 14:11."
+      },
+      {
+        n: 30,
+        q: "Deixa Deus todo o gênero humano perecer no estado de pecado e miséria?",
+        a: "Deus não deixa todos os homens perecer no estado de pecado e miséria, em que caíram pela violação do primeiro pacto comumente chamado o pacto das obras; mas, por puro amor e misericórdia livra os escolhidos desse estado e os introduz num estado de salvação pelo segundo pacto comumente chamado o pacto da graça.",
+        r: "I Tess. 5:9; Gal. 3:lC; Tito 3:4-7, e 1:2."
+      },
+      {
+        n: 31,
+        q: "Com quem foi feito o pacto da graça?",
+        a: "O pacto da graça foi feito com Cristo, como o segundo Adão, e nEle, com todos os eleitos, como sua semente.",
+        r: "Gal. 3:16; Isa. 53:10-11; e 59:21."
+      },
+      {
+        n: 32,
+        q: "Como é manifestada a graça de Deus no segundo pacto?",
+        a: "A graça de Deus é manifestada no segundo pacto em Ele livremente prover e oferecer aos pecadores um Mediador e a vida e a salvação por Ele; exigindo a fé como condição de interessá -los nEle, promete e dá o Espírito Santo a todos os seus eleitos, para neles opera r essa fé, com todas as mais graças salvadoras, e para os habilitar a praticar toda a santa obediência, como evidência da sinceridade da sua fé e gratidão para com Deus e como o caminho que Deus lhes designou para a salvação.",
+        r: "Gen. 3:15: Isa. 4:3 -6; João 3 26, 6:27; Tito 2:5; 1 João 5:11 -12; João 3:36, 1:2; Prov. 1:23; Luc. 11:13; 1 Cor. 12:3, 9; Gal. 5:22 -23; Eze. 34:27; Tiago 2:18, 12; II Cor. 5:14-15; Ef. 2:10."
+      },
+      {
+        n: 33,
+        q: "Foi o pacto da graça sempre administrado de uma só maneira?",
+        a: "O pacto da graça não foi ad ministrado da mesma maneira; mas as suas administrações no Velho Testamento eram diferentes das debaixo do Novo.",
+        r: "Cor. 3:6-9; Heb. 8:7-13."
+      },
+      {
+        n: 34,
+        q: "Como foi administrado o pacto da graça no Velho Testamento?",
+        a: "O pacto da graça foi administrado no Velho Testam ento por promessas, profecias, sacrifícios, pela circuncisão, pela páscoa e por outros símbolos e ordenanças: todos os quais tipificaram. o Cristo, que havia de vir e eram naquele tempo suficientes para edificar os eleitos na fé do Messias prometido, por quem tiveram, ainda nesse tempo, a plena remissão do pecado e a salvação eterna.",
+        r: "Rom. 15:8; At. 3:24; Heb. 10:1; Rom. 4:11, 1 Cor. 5:7; Heb. 11:13; Gal. 3:7-9. 14."
+      },
+      {
+        n: 35,
+        q: "Como é o pacto da graça administrado no Novo Testamento?",
+        a: "No Novo Testamento, quando Cristo, a substância, foi manifestado, o mesmo pacto da graça foi e continua a ser administrado na pregação da palavra na celebração dos sacramentos do batismo e da Ceia do Senhor; e assim a graça e a salvação são manifestadas em maior plenitude, evidência e eficácia a todas as nações.",
+        r: "Luc. 24:47-48; Mat. 28:19-20; 1 Cor. 11:23-25; Rom. 1: 16; 11 Cor. 3:6."
+      },
+      {
+        n: 36,
+        q: "Quem é o Mediador do pacto da graça?",
+        a: "0 único Mediador do pacto da graça é o Senhor Jesus Cristo, que, sendo o eterno Filho de Deus, da mesma sub stância e igual ao Pai, no cumprimento do tempo fêz-se homem, e assim foi e continua a ser Deus e homem em duas naturezas perfeitas e distintas e uma só pessoa para sempre.",
+        r: "João 14:16; 1 Tim. 2:5; João 1:1 e 10:30 ; Fil. 2:6; Gal. 4:4; Luc. 1:35; Rom. 9:5 ; Col. 2:9; Heb. 13:8."
+      },
+      {
+        n: 37,
+        q: "Sendo Cristo o Filho de Deus, como se fêz homem?",
+        a: "Cristo, o Filho de Deus, fêz -se homem tomando para si um verdadeiro corpo e uma alma racional sendo concebido pelo poder do Espírito Santo no ventre da Virgem Maria, da sua substância e nascido dela, mas sem pecado.",
+        r: "João 1:14; Mat. 26:38; Luc. 1:31, 35-42; Heb. 4:15, e 7:26."
+      },
+      {
+        n: 38,
+        q: "Qual a necessidade de o Mediador ser Deus?",
+        a: "Era necessário que o Mediador fosse Deus para poder sustentar a natureza humana e guardá -la de cair de baixo da ira infinita de Deus e do poder da morte; para dar valor e eficácia aos seus sofrimentos, obediência e intercessão; e para satisfazer a justiça de Deus, conseguir o seu favor, adquirir um povo peculiar, dar a este povo o seu Espírito, vencer todos os seus inimigos e conduzi-lo à salvação eterna.",
+        r: "At. 2:24; Rom. 1:4; At. 20:28; Heb. 7:25; Rom. 3:24 -26; Ef. 1:6; Tito 2:14; João 15:26; Luc. 1:69, 71, 74; Heb. 5:9."
+      },
+      {
+        n: 39,
+        q: "Qual a necessidade de o Mediador ser homem?",
+        a: "Era necessário que o Mediador fosse homem para poder levantar a nossa natureza e obedecer à lei, sofrer e interceder por nós em nossa natureza, e simpatizar com as nossas enfermidades; para que recebêssemos a adoção de filhos, e tivéssemos conforto e acesso com confiança ao trono da graça.",
+        r: "Rom. 8:34; 11 Fed. 1:4; Mat. 5:17; Gal. 4:4, Rom. 5:19; Heb. 2:4; e 7:24 -25, e 4:15-16; Gal. 4:5"
+      },
+      {
+        n: 40,
+        q: "Qual a necessidade de o Mediador ser Deus e homem em uma só pessoa?",
+        a: "Era necessário que o Mediador, que havia de reconciliar o homem com Deus, fosse Deus e homem e isto em uma só pessoa, para que as obras próprias de cada natureza fossem aceitas por Deus a nosso favor e que nós confiássemos nelas como as obras da pessoa inteira.",
+        r: "Mat. 1:21, 23 e 3:17; 1 Ped. 2:6."
+      },
+      {
+        n: 41,
+        q: "Por que foi o nosso Mediador chamado Jesus?",
+        a: "O nosso Mediador foi chamado Jesus, porque salva o seu povo dos pecados.",
+        r: "Mat. 1:21."
+      },
+      {
+        n: 42,
+        q: "Por que foi o nosso Mediador chamado Cristo?",
+        a: "O nosso Mediador foi chamado Cristo, porque foi acima de toda a medida ungido com o Espírito Santo; e assim separado e plenamente revestido com toda a autoridade e poder para exercer as funções de profeta, sacerdote e rei da sua igreja, tanto no estado da sua humilhação, como no da sua exaltação.",
+        r: "Mat. 3:16; João 3:24; Sal. 45:7, João 6:27; At. 3:22; Luc. 4:18, 21; Heb. 5:5 -6; Isa- 9:6-7."
+      },
+      {
+        n: 43,
+        q: "Como exerce Cristo as funções de profeta?",
+        a: "Cristo exerce as funções de profeta revelando a igreja em todos os tempos, pelo seu Espírito e Palavra, por diversos modos de administração, toda a vontade de Deus em todas as coisas concernentes à sua edificação e salvação.",
+        r: "João 1:18; 1 Pedro 1:10-12; Heb. 1:1-2; João 15:15; Ef. 4:11-13; João 20:31."
+      },
+      {
+        n: 44,
+        q: "Como exerce Cristo as funções de sacerdote?",
+        a: "Cristo exerce as funções de sacerdote oferecendo -se a si mesmo uma vez em sacrifício sem mácula, a Deus, para ser a reconciliação pelos pecados do seu povo e fazendo contínua intercessão por ele.",
+        r: "Heb. 9:14, 28, e 2:17, e 7:35."
+      },
+      {
+        n: 45,
+        q: "Como exerce Cristo as funções de rei?",
+        a: "Cristo exerce as funções de rei chamando do mundo um povo par a si, dando -lhe oficiais, leis e disciplinas para visivelmente o governar; dando a graça salvadora aos seus eleitos; recompensando a sua obediência e corrigindo -os por causa dos seus pecados; preservando -os por causa dos seus pecados; preservando-os e sust entando-os em todas as tentações e sofrimentos; restringindo e vencendo todos os seus inimigos, e poderosamente dirigindo todas as coisas para a sua própria glória e para o bem do seu povo; e também castigando os que não conhecem a Deus nem obedecem ao Evangelho.",
+        r: "Isa. 55:5; Gen. 49:10; 1 Cor. 12:28; João 15:14; Mat. 18:17 -18; At. 5:31; Apoc. 22:12, e 3:19; Rom. 8:37-39; 1 Cor. 15:25; Rom. 14:11, e 8:28; 11 Tess. 1:8; Sal. 2:9."
+      },
+      {
+        n: 46,
+        q: "Qual foi o estado da humilhação de Cristo?",
+        a: "O estado da humilhação de Cri sto foi aquela baixa condição, na qual, por amor de nós, despindo -se da sua glória, Ele tomou a forma de servo em sua concepção e nascimento, em sua vida, em sua morte e depois até à sua ressurreição.",
+        r: "Fil. 2:6-8; 11 Cor. 8:9."
+      },
+      {
+        n: 47,
+        q: "Como se humilhou Cristo na sua concepção e nascimento?",
+        a: "Cristo humilhou -se na sua concepção e nascimento, em ser, desde toda a eternidade o Filho de Deus no seio do Pai, quem aprouve, no cumprimento do tempo, tornar -se Filho do homem, nascendo de uma mulher de humilde posição com diversas circunstâncias de humilhação fora do comum.",
+        r: "I João 1:14, 18; Luc. 2:7."
+      },
+      {
+        n: 48,
+        q: "Como se humilhou Cristo na sua vida?",
+        a: "Cristo humilhou -se na sua vida, sujeitando -se à lei, a qual perfeitamente cumpriu, e lutando com as indignidades do mundo, as tentações de Satanás e as enfermidades da carne, quer comuns à natureza do homem, quer as procedentes dessa baixa condição.",
+        r: "Gal. 4:4; Mat. 5:17; Isa. 53:2-3; Heb. 12:2-3; Mat. 4:1; Heb. 2:17-18."
+      },
+      {
+        n: 49,
+        q: "Como se humilhou Cristo na sua morte?",
+        a: "Cristo humilhou -se na sua morte porque, tendo sido traído por Judas, abandonado pelos seus discípulos, escarnecido e rejeitado pelo mundo, condenado por Pilatos e atormentado pelos seus perseguidores, tendo também lutado com os terrores da morte e os poderes das trevas, tendo sentido e suportado o peso da ira de Deus, Ele deu a sua vida como oferta pelo pecado, sofrendo a penosa, vergonhosa e maldita morte da cruz.",
+        r: "Mat. 27:4, e 26:56; Isa. 53:3; Mat, 27:26; Luc, 22:44; Mat. 27:46; Isa. 53:10; Mat. 20:28; Fil. 2:8; Gal. 3:13."
+      },
+      {
+        n: 50,
+        q: "Em que consistiu a humilhação de Cristo depois da sua morte?",
+        a: "A humilhação de Cristo depois da sua morte consistiu em ser ele sepultado, em continuar no estado dos mortos e sob o poder da morte até ao terceiro dia; o que, aliás, tem sido exprimido nestas palavras: Ele desceu ao inferno (Hades).",
+        r: "1 Cor. 15:3-4; Mat. 12:40."
+      },
+      {
+        n: 51,
+        q: "Qual é o estado de exaltação de Cristo?",
+        a: "O estado de exaltação de Cristo compreende a sua ressurreição, ascensão, o estar sentado à destra do Pai, e a sua segunda vinda para julgar o mundo.",
+        r: "I Cor. 15:4; Luc. 24:51; Ef. 4:10, e 1:20; A 1:11."
+      },
+      {
+        n: 52,
+        q: "Como foi Cristo exaltado na sua ressurreição?",
+        a: "Cristo foi exaltado na sua ressurreição em não ter visto a corrupção na morte (pela qual não era possível que Ele fosse retido), e o mesmo corpo em que sofrera, com as suas propriedades essenciais (sem a mortalidade e outras enfermidades comuns a esta vida), tendo realmente unido à sua alma, ressurgiu dentre os mortos ao terceiro dia, pelo seu próprio poder, e por essa ressurreição declarou-se Filho de Deus, haver satisfeito a justiça divina, ter vencido a morte e aquele que tinha o poder sobre ela, e ser o Senhor dos vivos e dos mortos. Tudo isto fez Ele na sua capacidade representativa, corno Cabeça da sua Igreja, para a justificaç ão e vivificação dela na graça, apoio contra os inimigos, e para lhe assegurar sua ressurreição dos mortos no último dia.",
+        r: "At. 2:24; Sal. 16:10; Luc. 24:39; Rom. 6:9; Apoc. 1:18; João 2:19, e 10:18; Rom. 1:4 e 8:33-34; Heb. 2:14; Rom. 14:9; 1 Cor. 15:21 -22; Ef. 1:22 -23; Rom. 4:25; Ef. 2:5 -6; 1 Cor. 15:20, 25-25; 1 Tess. 4:14."
+      },
+      {
+        n: 53,
+        q: "Como foi Cristo exaltado na sua ascensão?",
+        a: "Cristo foi exaltado na sua ascensão em ter, depois da sua ressurreição, aparecido muitas vezes aos seus apóstolos e conversado com ele s, falando-lhes das coisas pertencentes ao seu reino, impondo -lhes. o dever de pregarem o Evangelho a todos os povos, e em subir aos mais altos céus, no fim de quarenta dias, levando a nossa natureza e, como nosso Cabeça triunfante sobre os inimigos, para ali, à destra de Deus, receber dons para os homens, elevar os nossos afetos e aparelhar-nos um lugar onde Ele está e estará até à sua segunda vinda no fim do mundo.",
+        r: "At. 1:2 -3; Mat. 28:19; Heb. 6:20: Ef. 4:8, 10; At. 1:9; Sal. 68:18; Col. 3:1, 2; João 14:2-3; At. 3:21."
+      },
+      {
+        n: 54,
+        q: "Como é Cristo exaltado em sentar-se à destra de Deus?",
+        a: "Cristo é exaltado em sentar-se à destra de Deus, em ser Ele, como Deus-homem, elevado ao mais alto favor de Deus o Pai, tendo toda a plenitude de gozo, glória e poder sobre todas as coisas no céu e na terra; em reunir e defender a sua Igreja e subjugar os seus inimigos; em fornecer aos seus ministros e ao seu povo dons e graças e em fazer intercessão por eles.",
+        r: "Fil. 2:9; At. 2:28; João 17:5; Ef. 1:22; Mat. 28:18; Ef. 4:11-12; Rom. 8:34."
+      },
+      {
+        n: 55,
+        q: "Como faz Cristo a sua intercessão?",
+        a: "Cristo faz a sua intercessão apresentando -se em nossa natureza continuamente perante o Pai no céu, pelo mérito da sua obediência e sacrifício cumpridos na terra, declarando ser a Sua vontade que seja aplicado a todos os crentes respondendo a todas acusações contra eles; adquirindo -lhes paz de consciência, não obstante as faltas diárias, dando -lhes acesso com confiança ao trono da graça e aceitação das suas pessoas e serviços.",
+        r: "Heb. 9:24 e 1:3; João 17:9, 20,24 ; Rom. e 5:1 -2, 1 João 2:1 -2; Heb, 4:16; Ef. 11:6; 1 Ped 2:5."
+      },
+      {
+        n: 56,
+        q: "Como há de ser Cristo exaltado em vir segunda vez para julgar o mundo?",
+        a: "Cristo há de ser exaltado na sua vinda para julgar o mundo, em que, tendo sido injustamente julgado e condenado pel os homens maus, virá segunda vez no último dia com grande poder e na plena manifestação da sua glória e da do seu Pai, com todos os seus santos e anjos, com brado, com voz de arcanjo e com a trombeta de Deus, para julgar o mundo em retidão.",
+        r: "At. 3:14-15; Mat. 24:30; Luc 9:26, I Tess. 4:16; At. 17:31."
+      },
+      {
+        n: 57,
+        q: "Quais são os benefícios que Cristo adquiriu pela sua mediação?",
+        a: "Cristo, pela sua mediação, adquiriu a redenção, juntamente com todos os mais benefícios do pacto da graça.",
+        r: "Heb. 9:12; 1 Cor. 1:20."
+      },
+      {
+        n: 58,
+        q: "Como nos tornamos participantes dos benefícios que Cristo adquiriu?",
+        a: "Tornamo-nos participantes dos benefícios que Cristo adquiriu, pela aplicação deles, a nós, que é especialmente a obra do Espírito Santo.",
+        r: "João 1:12; Tito 3:5-6; João 16:14-15."
+      },
+      {
+        n: 59,
+        q: "Quem são feitos participantes da redenção mediante Cristo?",
+        a: "A redenção é aplicada e eficazmente comunicada a todos aqueles para quem Cristo a adquiriu, os quais são nesta vida habilitados pelo Espírito Santo a crer em Cristo conforme o Evangelho.",
+        r: "João 6:37, 39 e 10:15-16; Ef. 2:8; João 3:5."
+      },
+      {
+        n: 60,
+        q: "Poderão ser salvos por viver segundo a luz da natureza aqueles que nunca ouviram o Evangelho e por conseguinte não conhecem a Jesus Cristo, nem nEle crêem?",
+        a: "Aqueles que nunca ouviram o Evangelho e não conhecem a Jesu s Cristo, nem nEle crêem, não poderão se salvar, por mais diligentes que sejam em conformar as suas vidas à luz da natureza, ou às leis da religião que professam; nem há salvação em nenhum outro, senão em Cristo, que é o único Salvador do seu corpo, a Igreja.",
+        r: "Rom. 10:14; 11 Tess. 1:8 -9; Ef. 2:12: João 3:18, e 8:24; 1 Cor. 1:21; Rom. 3:20, e 2:14-15; João 4:22: At. 4:12; Ef. 5:23."
+      },
+      {
+        n: 61,
+        q: "Serão salvos todos os que ouvem o Evangelho e pertencem à Igreja?",
+        a: "Nem todos os que ouvem o Evangelho e pertencem à Igrej a visível serão salvos, mas unicamente aqueles que são membros verdadeiros da Igreja invisível.",
+        r: "Rom. 9:6; Mat. 7:21."
+      },
+      {
+        n: 62,
+        q: "Que é a Igreja visível?",
+        a: "A Igreja visível é uma sociedade composta de todos quantos, em todos os tempos e lugares do mundo, profess am a verdadeira religião, juntamente com seus filhos.",
+        r: "1 Cor. 1:2; Gen. 17:7; At. 2:39; 1 Cor. 7:14."
+      },
+      {
+        n: 63,
+        q: "Quais são os privilégios da Igreja visível?",
+        a: "A Igreja visível tem o privilégio de estar sob o cuidado e governo especial de Deus; de ser protegida e preservada em todos os tempos, não obstante a oposição de todos os inimigos; e de gozar da comunhão dos santos, dos meios ordinários de salvação e das ofertas da graça por Cristo a todos os membros dela, no ministério do Evangelho, testificando que todo o que crer nEle será salvo, não excluindo a ninguém que queira vir a Ele.",
+        r: "Isa. 4:5-6; Mat. 16:18; At. 2:42; Sal. 147:19-20; Ef. 4:11-12; Rom. 8:9; João 6:37."
+      },
+      {
+        n: 64,
+        q: "Que é a Igreja invisível?",
+        a: "A Igreja invisível é o número completo dos eleitos, que têm sido e que hão de ser reunidos em um corpo sob Cristo, a cabeça.",
+        r: "Ef. 1:10; 22-23; João 11:52 e 10:16."
+      },
+      {
+        n: 65,
+        q: "Quais são os benefícios especiais de que gozam por Cristo os membros da Igreja invisível?",
+        a: "Os membros da igreja invisível gozam por Cristo da união e comunhão com Ele em graça e gloria.",
+        r: "João 17:21, 24; 1 João 1:3."
+      },
+      {
+        n: 66,
+        q: "Qual é a união que os eleitos têm com Cristo?",
+        a: "A união que os eleitos têm com Cristo é a obra da graça de Deus, pela qual são eles espiritual e misticamente, ainda que real e inseparav elmente, unidos a Cristo, seu Cabeça e esposo o que se efetua na sua vocação eficaz.",
+        r: "Ef. 2:5; 1 Cor. 6:17; João 10:28; EL 5:23; 1 Cor. 1:9; 1 Pedro 5:10."
+      },
+      {
+        n: 67,
+        q: "Que é vocação eficaz?",
+        a: "Vocação eficaz é a obra do poder e graça onipotente de Deus, pela qual (do seu livre e especial amor para com os eleitos e sem que nada neles o leve a Isto), Ele, no tempo aceitável, os convida e atrai a Jesus Cristo pela sua palavra e pelo seu Espírito, iluminando os seus entendimentos de urna maneira salvadora, renovando e poderosamente determinando as suas vontades, de modo que eles, embora em si mortos no pecado, tornam -se por isso prontos e capazes de livremente responder à sua chamada e de aceitar e abraçar a graça nela oferecida e comunicada.",
+        r: "Ef. 1:18-20; 11 Tim. 1:8 -9; Tito 3:4 -5; Rom. 9:11; 11 Cor. 5:20; e 6:2, João 6:44; 11 Tess. 2:13-14; At. 26:18; Eze. 11:19; João 6:45; Fil. 2:13."
+      },
+      {
+        n: 68,
+        q: "Os eleitos são os únicos eficazmente chamados?",
+        a: "Todos os eleitos, e somente eles, são eficazmente chamados; ainda que outros o possam ser, e multas vezes são exteriormente chamados pelo ministério da palavra e tenham algumas operações comuns do Espírito, contudo, pela sua negligência e desprezo voluntário da graça que é oferecida, são justamente deixados na sua incredulidade e nunca vêm sinceramente a Jesus Cristo.",
+        r: "At. 13:48, e 2:47; Mat. 22:14, e 13:20-21; Sal. 81:11-12; João 12:38-40."
+      },
+      {
+        n: 69,
+        q: "Que é a comunhão em graça que os membros da Igreja invisível têm com Cristo?",
+        a: "A comunhão em graça que os membros da Igreja invisível têm com Cristo é a participação da virtude da sua mediação, na justificação, adoção, santificação e tudo o que nesta vida manifesta a união com Ele .",
+        r: "Rom. 8:30; Ef. 1:5; 1 Cor. 1:30."
+      },
+      {
+        n: 70,
+        q: "Que é justificação?",
+        a: "Justificação é um ato da livre graça de Deus para com os pecadores, no qual Ele os perdoa, aceita e considera justas as suas pessoas diante dEle, não por qualquer coisa neles operada, nem por eles feita mas unicamente pela perfeita obediência e plena satisfação de Cristo, a eles imputadas por Deus e recebida s só pela fé.",
+        r: "Rom. 3:22-25, e 4:5; 11 Cor. 5:19, 21; Ef. 1:6 -7; Rom, 3:24, 25, 28, e 5:17 -19, e 4:6-8, e 5:1; At. 10:43."
+      },
+      {
+        n: 71,
+        q: "Como é a justificação um ato da livre graça de Deus?",
+        a: "Ainda que Cristo, pela sua obediência e morte, prestasse uma verdadeira satisfação real e plena à justiça de Deus a favor dos que são justificados, contudo a sua justificação é de livre graça para eles desde que Deus aceita a satisfação de um fiador, a qual podia ter exigido deles; e proveu este fiador, Seu único Filho, imputa ndo-lhes a justiça deste e não exigindo deles nada para a sua justificação senão a fé, a qual também é dom de Deus.",
+        r: "Mat. 20:28; Rom. 5:8-10, 19; 1 Tim. 2:5-6; Isa. 53:5-6; Heb. 7:22; Rom. 8:32; 11 Cor. 5:21; Rom. 3:25; Ef. 2:8, e 1:7."
+      },
+      {
+        n: 72,
+        q: "Que é a fé justificadora?",
+        a: "A fé justificadora é a que salva. É operada .pelo Espírito e pela Palavra de Deus no coração do pecador que, sendo por eles convencido do seu pecado e miséria e da sua incapacidade, e das demais criaturas, para o restaurar desse estado, não somente aceita a verdade da promessa do Evangelho, mas recebe e confia em Cristo e na sua justiça, que lhe são oferecidos no Evangelho, para o perdão de pecados e para que a sua pessoa seja aceita e reputada justa diante de Deus para a salvação.",
+        r: "Heb. 10:39; 1 Cor, 12:3, 9; Rom. 10:14, 17; João 16:8-9; At. 16:30; Ef. 1:13; Ef. 10:43; Fil. 3.9; At. 15:11."
+      },
+      {
+        n: 73,
+        q: "Como justifica a fé o pecador diante de Deus?",
+        a: "A fé justifica o pecador diante de Deus, não por causa das outras graças que sempre a acompanham, nem por causa das boas obras que são os frutos dela, nem como se fosse a graça da fé, ou qualquer ato dela, que lhe é imputado para a justificação; mas unicamente porque a fé é o instrumento pelo qual o pecador recebe e aplica a si Cristo e a sua justiça.",
+        r: "Rel. Gal. 3:11; Rom. 3:28, e 4:5; João 1:12; Gal2:16."
+      },
+      {
+        n: 74,
+        q: "Que é adoção?",
+        a: "Adoção é um ato da livre graça de Deus, em seu único Filho Jesus Cristo e por amor dEle, pelo qual todos os que são justificados são recebidos no número dos filhos de Deus, trazem o s eu nome, recebem o Espírito do Filho, estão sob o seu cuidado e dispensações paternais, são admitidos a todas as liberdades e privilégios dos filhos de Deus, feitos herdeiros de todas as promessas e co -herdeiros com Cristo na glória.",
+        r: "1 João 3:1; Ef. 1:5; Gal. 4:4 -5: João 1:12; II Cor. 6:18; Apoc. 3:12; Gal. 4:6; Sal. 103:13; Mat. 6:32; Rom. 8:17."
+      },
+      {
+        n: 75,
+        q: "Que é santificação?",
+        a: "Santificação é a obra da graça de Deus, pela qual os que Deus escolheu, antes da fundação do mundo, para serem santos, são nesta vida, pela poderosa operação do seu Espírito, aplicando a morte e a ressurreição de Cristo, renovados no homem interior, segundo a imagem de Deus, tendo os germes do arrependimento que conduz à vida e de todas as outras graças salvadoras implantadas em seus cor ações, e tendo essas graças de tal forma excitadas, aumentadas e fortalecidas, que eles morrem, cada vez mais para o pecado e ressuscitam para novidade de vida.",
+        r: "Ef. 1:4; 1 Cor. 6:11; 11 Tess. 2:13; Rom. 6:4~6; Fil. 3:10; Ef. 4:23 -24; At. 11:18; 1 João 3:9; Judas. 20; Ef. 3:16-19; Col. 1:10-11; Rom. 6:4-6."
+      },
+      {
+        n: 76,
+        q: "Que é o arrependimento que conduz à vida?",
+        a: "0 arrependimento que conduz à vida é uma graça salvadora, operada no coração do pecador pelo Espírito e pela Palavra de Deus, pela qual, reconhecendo e se ntindo, não somente o perigo, mas também a torpeza e odiosidade dos seus pecados, e apreendendo a misericórdia de Deus em Cristo para com os arrependidos, o pecador tanto se entristece pelos seus pecados e os aborrece, que se volta de todos eles para Deus, tencionando e esforçando -se a andar constantemente com Deus em todos os caminhos da nova obediência.",
+        r: "Luc. 24:47; II Tim. 2:25; João 16:8 -9; At. 11:18, 20:21; Eze. 18:30, 32; Luc. 15:17 -18; Eze. 36 -31. e 16:61, 63; Sal. 130:34; Joel 2:12 -13; Jer. 31:18 -19; II Cor. 7:11; At. 26:18; 1 Reis 8:47-48; Eze. 14:6; Sal. 119:59, 128; Rom. 6:17-18; Luc. 19:8."
+      },
+      {
+        n: 77,
+        q: "Em que difere a justificação da santificação?",
+        a: "Ainda que a santificação seja inseparavelmente unida com a justificação, contudo elas diferem nisto: na j ustificação Deus imputa a justiça de Cristo, e na santificação o seu Espírito infunde a graça e dá forças para a exercer. Na justificação o pecado é perdoado, na santificação ele é subjugado; aquela liberta a todos os crentes igualmente da ira vingadora de Deus, e isto perfeitamente nesta vida, de modo que eles nunca mais caem na condenação; esta não é igual em todos os crentes e nesta vida não é perfeita em crente algum, mas vai crescendo para a perfeição.",
+        r: "I Cor. 6:11, e 1:30; Rom. 4:6, 8; Eze. 36:27; Rom . 6:6, 14, e 8:1, 33 -34; Heb. 5:12-14; 1 João 1:8, 10; 11 Cor. 7:1: Fil. 3:12-14."
+      },
+      {
+        n: 78,
+        q: "Como é que a santificação dos crentes é imperfeita?",
+        a: "A santificação dos crentes é imperfeita por causa dos restos do pecado que permanecem neles, e das perpétuas concu piscência da carne contra o espirito; por isso são eles, muitas vezes arrastados pelas tentações e caem em muitos pecados, são impedidos em todos os seus serviços espirituais, e as suas melhores obras são imperfeitas e manchadas diante de Deus.",
+        r: "Rom. 7:18, 23; Gal. 5:17; Heb. 12:1; Isa. 64:6."
+      },
+      {
+        n: 79,
+        q: "Não poderão os crentes verdadeiros cair do estado de graça, em razão das suas imperfeições e das multas tentações e pecados que os surpreendem?",
+        a: "Os crentes verdadeiros, em razão do amor imutável de Deus e do seu decreto e pacto de lhes dar a perseverança, da união inseparável entre eles e Cristo, da contínua intercessão de Cristo por eles e do Espírito e semente de Deus permanecendo neles, nunca poderão total e finalmente cair do estado de graça, mas são conservados pelo poder de Deus, mediante a fé para a salvação.",
+        r: "Jer. 31:3; João 13:1; 11 Tim. 2:19; Beb. 13:2021; 11 Sam. 23:5; 1 Cor. 1:8 -9; Heb. 7:25; Luc. 22:32; 1 João 3:9, e 2:27; Jer. 32:40; João 10:28; 1 Ped. 1:5; Fil. 1:6."
+      },
+      {
+        n: 80,
+        q: "Poderão os crentes verdadeiros ter certeza infalível de que estão no estado da graça e de que neste estado perseverarão até a salvação?",
+        a: "Aqueles que verdadeiramente crêem em Cristo, e se esforçam por andar perante Ele com toda a boa consciência, podem, sem uma revelação extraordinária, ter a certeza infalível de que estão no estado de graça, e de que neste estado perseverarão até a salvação, pela fé baseada na verdade das promessas de Deus e pelo Espírito que os habilita a discernir em si aquelas graças às quais são feitas as promes sas da vida, testificando aos seus espíritos que eles são filhos de Deus.",
+        r: "I João 2:3; 1 Cor. 2:12; 1 João 4:13, 16 e 3:14,. 18 -21, 24; Heb. 6:11-12; Rom. 8:16; 1 João 5:13; 11 Tim. 1: 12."
+      },
+      {
+        n: 81,
+        q: "Têm todos os crentes sempre a certeza de que estão no estado da graça e de que serão salvos?",
+        a: "A . certeza da graça e salvação, não sendo da essência da fé, crentes verdadeiros podem esperar muito tempo antes do consegui -la; e depois de gozar dela podem sentir enfraquecida e interrompida essa certeza, por muitas perturbações, Pecados, tentações e deserções; contudo nunca são deixados sem uma tal presença e apoio do Espírito de Deus, que os guarda de caírem em desespero absoluto.",
+        r: "II Ped 1:10; 1 João 5:13; Sal. 77:7 -9, e 22:1 e 31:22, e 73:13 -15, 23; 1 João 3:9; Isa. 54:7-11,"
+      },
+      {
+        n: 82,
+        q: "Em que tempo se realiza a comunhão em glória que os membros da Igreja invisível têm com Cristo?",
+        a: "A comunhão em glória que os membros da Igreja Invisível têm com Cristo realiza-se nesta vida e imediatamente depois da morte, e é finalmente aperfeiçoada na ressurreição e no dia do juízo.",
+        r: "II Cor 3:18; Col. 3:3; Luc. 23:43; 11 Cor. 5:8; 1 Tess. 4:17."
+      },
+      {
+        n: 83,
+        q: "Qual é a comunhão em glória com Cristo de que os membros da Igreja invisível gozam nesta vida?",
+        a: "Aos membros da Igreja Invisível são comunica das, nesta vida, as primícias da glória com Cristo visto serem membros dEle, a Cabeça, e, estando nEle têm, parte naquela glória que na sua plenitude lhe pertence; e como penhor dela sentem o amor de Deus, a paz de consciência, o gozo do Espírito Santo e a esperança da glória. Do mesmo modo, o sentimento ,da ira vingadora de Deus, o terror da consciência e uma terrível expectação do juízo, são para os ímpios o princípio dos tormentos, que eles hão de sofrer depois da morte.",
+        r: "Ef. 2:5-6; Rom. 5:5; 11 Cor. 1:2 2; Rom. 5:1 -2 e 14:17; Gen. 4:13; Mat. 27:4; Heb. 10:27; Mar. 9:48."
+      },
+      {
+        n: 84,
+        q: "Morrerão todos os homens?",
+        a: "A morte, sendo imposta como o estipêndio do pecado, está decretada a todos que uma vez morram, pois todos são pecadores.",
+        r: "Rom. 6:23; Heb. 9:27; Rom. 5:12."
+      },
+      {
+        n: 85,
+        q: "A morte sendo o estipêndio do pecado, por que não são os justos livrados dela, visto que todos os seus pecados são perdoados em Cristo?",
+        a: "Os justos no último dia serão libertados da própria morte, e no ato de morrer estarão isentos do aguilhão e mal dição dela, de modo que, embora morram, contudo, vem isto do amor de Deus, Para os livrar perfeitamente do pecado e miséria e os tornar capazes de maior comunhão com Cristo na glória, na qual eles imediatamente entram.",
+        r: "1 Cor. 15:26, 55 -57; Rom. 14:8; Sal. 116:15; Apoc. 14.:13; Luc. 16:25, e 23:45; Fil. 1:23."
+      },
+      {
+        n: 86,
+        q: "Que é a comunhão em glória com Cristo de que os membros da Igreja invisível gozam imediatamente depois da morte?",
+        a: "A comunhão em glória com Cristo de que os membros da Igreja invisível gozam imed iatamente depois da morte, consiste em serem aperfeiçoadas em santidade as suas almas e recebidas nos mais altos céus onde vêem a face de Deus em luz e glória, esperando a plena redenção de seus corpos, os quais até na morte continuam unidos a Cristo, e descansam nas suas sepulturas, como em seus leitos, até que no último dia sejam unidos novamente às suas almas. Quanto às almas dos ímpios, são imediatamente depois da sua morte lançadas no inferno onde permanecem em tormentos e trevas exteriores; e os seus corpos ficam guardados nas suas sepulturas, como em cárceres, até à ressurreição e juízo do grande dia.",
+        r: "At. 7:55, 59; Apoc. 7:13;14, e 19:8; II Cor5:8; Fil. 1:23: At. 3:21; Ef. 4:20; Apoc. 7:15; I Cor. 13:12; Rom. 8:11, 23; 1 Tess. 4:6; 1 Reis 2:10; João1 1:11; I Tess, 4:14; Luc. 16:23-24; Judas 7."
+      },
+      {
+        n: 87,
+        q: "Que devemos crer acerca da ressurreição?",
+        a: "Devemos crer que no último dia haverá uma ressurreição geral dos mortos, dos justos e dos injustos; então os que se acharem vivos serão mudados em um momento, e os mesmos corpos dos mortos, que têm jazido na sepultura, estando então novamente unidos às suas almas para sempre, serão ressuscitados pelo poder de Cristo. Os corpos dos justos, pelo Espírito e em virtude da ressurreição de Cristo, como cabeça deles, serão ressuscitados em poder, espirituais e incorruptíveis, e feitos semelhantes ao corpo glorioso dEle; e os corpos dos ímpios serão por Ele ressuscitados para vergonha, como por um juiz ofendido.",
+        r: "At. 24:15; I Cor. 15:51 -53: I Tess. 4:15 -17; I Cor. 15:21 -23, 42-44; Fil. 3:21; João 5:28-29; Dan. 12:2."
+      },
+      {
+        n: 88,
+        q: "Que se seguirá imediatamente depois da ressurreição?",
+        a: "Imediatamente depois da ressurreição se seguirá o juízo geral e final dos anjos e dos homens, o dia e a hora do qual homem nenhum sabe, para que todos vigiem, orem e estejam sempre prontos para a vinda do Senhor.",
+        r: "Mat. 16:27; II Ped. 2:4; 11 Cor. 5:10; Mat. 36, 42, 44."
+      },
+      {
+        n: 89,
+        q: "Que sucederá aos ímpios no dia do juízo?",
+        a: "No dia do juízo os ímpios serão postos à mão esquerda de Cristo, e sob clara evidência e p lena convicção das suas próprias consciências terão pronunciada contra si a terrível, porem justa, sentença de condenação; então serão excluídos da presença favorável de Deus e da gloriosa comunhão com Cristo, com e seus santos, e com todos os santos anjos e lançados no inferno, para serem punidos com tormentos indizíveis, do corpo e da alma, com o diabo e seus anjos para sempre.",
+        r: "Mat. 25:23, e 22:12; Luc. 19:22; Mat. 25:41-42, 46; II Tess. 1:8-9"
+      },
+      {
+        n: 90,
+        q: "Que sucederá aos justos no dia do juízo?",
+        a: "No dia do juízo os justos, sendo arrebatados para encontrar a Cristo nas nuvens, serão postas à sua destra e ali, abertamente, reconhecidos e justificados, se unirão com Ele para julgar os réprobos, anjos e homens; e serão recebidos no céu, onde serão plenamente e par a sempre libertados de todo o pecado e miséria, cheios de gozos inefáveis, feitos perfeitamente santos e felizes, no corpo e na alma, na companhia de inumeráveis santos e anjos, mas especialmente na imediata visão e fruição de Deus o Pai, de nosso Senhor J esus Cristo e do Espírito Santo, por toda a eternidade. É esta a perfeita e plena comunhão de que os membros da Igreja invisível gozarão com Cristo em glória, na ressurreição e no dia do juízo.",
+        r: "I Tess, 4:17; Mat. 25:33, e 10:32; I Cor. 6:2 -3; Mat. 25:34, 46; Ef. 5:27; Sal 16:11; Heb. 12:22-23; I João 3:2; I Cor, 13:12; I Tess. 4:17-18."
+      },
+      {
+        n: 91,
+        q: "Qual é o dever que Deus requer do homem?",
+        a: "0 dever que Deus requer do homem é obediência à sua vontade revelada.",
+        r: "Deut. 29:29; Miq. 6:8; I Sam. 15:22."
+      },
+      {
+        n: 92,
+        q: "Que revel ou Deus primeiramente ao homem como regra da sua obediência?",
+        a: "A regra de obediência revelada a Adão no estado de inocência, e a todo o gênero humano nele, além do mandamento especial de não comer do fruto da árvore da ciência do bem e do mal, foi a lei moral.",
+        r: "Gen. 1:27; Rom. 10:5, e 2:14:15; Gen. 2:17"
+      },
+      {
+        n: 93,
+        q: "Que é a lei moral?",
+        a: "A lei moral é a declaração da vontade de Deus, feita ao gênero humano, dirigindo e obrigando todas as pessoas à conformidade e obediência perfeita e perpétua a ela - nos apetites e disposições do homem inteiro, alma e corpo, e no cumprimento de todos aqueles deveres de santidade e retidão que se devem a Deus e ao homem, prometendo vida pela obediência e ameaçando com a morte a violação dela.",
+        r: "Deut. 5:1, 31, 33; Luc. 10:26 -28; Gal 3:1 0; I Tess. 5:28; Luc. 1:75; At. 24,:16; Rom. 10:15."
+      },
+      {
+        n: 94,
+        q: "É a lei moral de alguma utilidade ao homem depois da queda?",
+        a: "Embora nenhum homem, depois da queda, possa alcançar a retidão e a vida pela lei moral, todavia ela é de grande utilidade a todos os hom ens, tendo uma utilidade especial aos não regenerados e outra aos regenerados.",
+        r: "Rom. 8:3; Gal. 2:16; I Tim. 1:8."
+      },
+      {
+        n: 95,
+        q: "De que utilidade é a lei moral a todos os homens?",
+        a: "A lei moral é de utilidade a todos os homens, para os instruir sobre a natureza e vontade de Deus e sobre os seus deveres para com Ele, obrigando -os, a andar conforme a essa vontade; para os convencer de que são incapazes de a guardar e do estado poluto e pecaminoso da sua natureza, corações e vidas; para os humilhar, fazendo-os sentir o s eu pecado e miséria, e assim ajudando -os a ver melhor como precisam de Cristo e da perfeição da sua obediência.",
+        r: "Lev. 20:7-8; Rom. 7:12; Tiago 2:10; Miq. 6:8; Sal. 19:11-12; Rom. 3:9, 20, 23 e 7:7, 9, 13; Gal. 3:21-22; Rom. 10:4."
+      },
+      {
+        n: 96,
+        q: "De que utilidade especial é a lei moral ,aos homens não regenerados?",
+        a: "A lei moral é de utilidade aos homens não regenerados para despertar as suas consciências a fim de fugirem da ira vindoura e forçá -los a recorrer a Cristo; ou para deixá-los inescusáveis e sob a maldição d o pecado, se continuarem nesse estado e caminho.",
+        r: "I Tim. 1:9-10; Gal. 3:10, 24; 1:20,"
+      },
+      {
+        n: 97,
+        q: "De que utilidade especial é a lei moral aos regenerados?",
+        a: "Embora os que são regenerados e crentes em Cristo sejam libertados da lei moral, como pacto de obras, de modo que nem. são justificado, nem condenados por ela; contudo, além da utilidade geral desta lei comum a eles e a todos os homens é ela de utilidade especial para lhes mostrar quanto devem a Cristo por cumpri -la e sofrer a maldição dela, em lugar e para b em deles, e assim provocá-los a uma gratidão maior e a manifestar esta gratidão por maior cuidado da sua parte em conformarem -se a esta lei, como regra de sua obediência.",
+        r: "Rom. 6:14 e 7:4, 6; Gal. 4:4-5; Rom. 3:20 e .8:1, 34 e 7:24-25; Gal. 3:13-14; Rom. 8:3-4; II Cor. 5:21; Col. 1:12-14; Rom. 7:22 e 12:2; Tito 2:11-14."
+      },
+      {
+        n: 98,
+        q: "Onde se acha a lei moral resumidamente compreendida?",
+        a: "A lei moral acha -se resumidamente compreendida nos dez mandamentos, que foram dados pela voz de Deus no monte Sinal e por Ele esc ritos em duas tábuas de pedra, e estão registrados no capítulo vigésimo do Êxodo. Os quatro primeiros mandamentos contêm os nossos deveres para com Deus e os outros seis os nossos deveres para com o homem.",
+        r: "Deut. 10,4; Mat. 22:37-40."
+      },
+      {
+        n: 99,
+        q: "Que regras deve m ser observadas para a boa compreensão dos dez mandamentos?",
+        a: "Para a boa compreensão dos dez mandamentos as seguintes regras devem ser observadas:",
+        subitems: [
+          {
+            text: "1a. Que a lei é perfeita e obriga a todos à plena conformidade do homem inteiro à retidão dela e à intei ra obediência para sempre; de modo que requer a sua perfeição em todos os deveres e proíbe o mínimo grau de todo o pecado.",
+            ref: "Sal. 19:7, Tiago 2:10; Mat. 5:21-22."
+          },
+          {
+            text: "2a. Que a lei é espiritual, e assim se estende tanto ao entendimento, à vontade, aos afetos e a, todas as outras potências da alma - como às palavras, às obras e ao procedimento.",
+            ref: "Rom. 7:14; Deut. 6:5; Mat. 22:37-39 e 12:36-37."
+          },
+          {
+            text: "3a. Que uma e a mesma coisa, em respeitos diversos, é exigida ou proibida em diversos mandamentos.",
+            ref: "Col. 3:5; 1 Tim. 6:10; Prov. 1:19; Amós 8:5."
+          },
+          {
+            text: "4a. Que onde um dever é prescrito, o pecado contrário é proibido; e onde um pecado é proibido, o dever contrário é prescrito; assim como onde uma Promessa está anexa, a ameaça contrária está inclusa; e onde uma ameaça es tá anexa a promessa contrária está inclusa.",
+            ref: "Isa. 58:13; Mat. 15:4-6; Ef. 4:28; Exo. 20:12, Prov. 30:17; Jer. 18:7-8; Exo. 20:7."
+          },
+          {
+            text: "5a. Que o que Deus proíbe não se há de fazer em tempo algum, e o que Ele manda é sempre um dever; mas nem todo o dever esp ecial é para se cumprir em todos os tempos.",
+            ref: "Rom. 3:8; Deut. 4:9; Miat. 12:7; Mar. 14:7."
+          },
+          {
+            text: "6a. Que, sob um pecado ou um dever, todos os da mesma classe são proibidos ou mandados, juntamente com todas as coisas, meios, ocasiões e aparências deles e provocações a eles.",
+            ref: "Heb. 10:24-25; I Tess. 5:22; Gal. 5:26; Col. 3:21; Judas 23."
+          },
+          {
+            text: "7a. Que aquilo que nos é proibido ou mandado temos a obrigação, segundo o lugar que ocupamos, de procurar que seja evitado ou cumprido por outros segundo o dever das suas posições.",
+            ref: "Exo. 20; Lev. 19:17; Gen. 18:19; Deut. 6:6:7; Jos. 24:15."
+          },
+          {
+            text: "8a. Que, quanto ao que é mandado a outros, somos obrigados, segundo a nossa posição e vocação, a ajudá-los, e a cuidar em não participar com outros do que lhe é proibido.",
+            ref: "II Cor 1:24; I Tim. 5:221; Ef 5:7."
+          }
+        ],
+        r: ""
+      },
+      {
+        n: 100,
+        q: "Que pontos devemos considerar nos dez mandamentos?",
+        a: "Devemos considerar nos dez mandamentos - o prefácio, o conteúdo dos mesmos mandamentos e as divinas razões anexas a alguns deles para lhes dar maior força.",
+        r: ""
+      },
+      {
+        n: 101,
+        q: "Qual é o prefácio dos dez mandamentos?",
+        a: "O prefácio dos dez mandamentos é: \"Eu sou o Senhor teu Deus, que te tirei da terra do Egito, da casa da servidão\". Nestas palavras Deus manifesta a sua soberania como JEOVA (Senhor), o eterno, imutável e todo -poderoso Deus, existindo em si e por si, cumprindo todas as suas palavras e obras, manifestando que é um Deus em pacto, com todo o seu povo e com o Israel antigo; que assim como tirou a estes da servidão do Egito, assim nos libertou do cativeiro espiritual, e que, portant o, é nosso dever aceitar a Ele só por nosso Deus e guardar todos os seus mandamentos.",
+        r: "Exo. 20:2; Isa. 44:6; Exo. 3:14 e 6:13; At. 17:24, 28; Gen. 17:7; Rom. 3:29; Luc. 1:74 -75 1 Pedro 1:15-18."
+      },
+      {
+        n: 102,
+        q: "Qual é o resumo dos quatro mandamentos que contêm o no sso dever para com Deus?",
+        a: "O resumo dos quatro mandamentos que contêm o nosso dever para com Deus é amar ao Senhor nosso Deus de todo o nosso coração, de toda a nossa alma, de todas as nossas forças e de todo o nosso entendimento.",
+        r: "Luc. 10:27."
+      },
+      {
+        n: 103,
+        q: "Qual é o primeiro mandamento?",
+        a: "O primeiro mandamento é: \"Não terás outros deuses diante de mim.\"",
+        r: "Exo. 20:3."
+      },
+      {
+        n: 104,
+        q: "Quais são os deveres exigidos no primeiro mandamento?",
+        a: "Os deveres exigidos no primeiro mandamento são - o conhecer e reconhecer Deus como único verda deiro Deus e nosso Deus, e adorá -lo e glorificá-lo como tal; pensar e meditar nÊle, lembrar -nos dÊle, altamente apreciá -lo, honrá -lo, adorá-lo, escolhê -lo, amá -lo, desejá -lo e temê -lo; crêr nÊle, confiando, esperando, deleitando -nos e regozijando -nos nÊle; ter zêlo por Ele; invocá -lo, dando-Lhe todo louvor e agradecimentos, prestando -Lhe toda a obediência e submissão do homem todo; ter cuidado de o agradar em tudo, e tristeza quando Ele é ofendido em qualquer coisa; e andar humildemente com Ele.",
+        r: "I Cron. 28:9; Deut. 26:17; Isa. 43:10; Sal. 95:6-7; Mat. 4:10; Sal. 29:2; Mat. 3:16; Sal. 63:6; Ec. 12:1; Sal. 71:19; Mat. 1:6; Isa. 45:23; Jos. 24:22; Deut. 6:5; Sal. 73:25; Isa. 8:13; Exo. 14:31; Isa. 26:4; Sal. 130:7; e 37:4; e 12:11; Rom. 12:11; Fil. 4:6; Jer 7: 23; Tiago 4:7; I João 3:22; Sal. 119:136; Jer. 31:18; Miq. 6:8."
+      },
+      {
+        n: 105,
+        q: "Quais são os pecados proibidos no primeiro mandamento?",
+        a: "Os pecados proibidos no primeiro mandamento são - o ateísmo, negar ou não ter um Deus; a idolatria, ter ou adorar mais do que um D eus, ou qualquer outro juntamente com o verdadeiro Deus ou em lugar dÊle; o não tê -lo e não confessá-lo como Deus, e nosso Deus; a omissão ou negligência de qualquer coisa devida a Ele, exigida neste mandamento; a ignorância, o esquecimento, as más concepções, as falsas opiniões, os pensamentos indignos e ímpios quanto a Ele; o pesquisar audaz e curioso dos seus segredos; toda a impiedade, todo o ódio de Deus, egoísmo, espírito interesseiro e tôda a aplicação desordenada e imoderada do nosso entendimento, vontade ou afetos e outras coisas e o desvio destes de Deus, em tudo ou em parte; a vã credulidade, a incredulidade, a heresia, as crenças errôneas, a desconfiança, o desespêro; a resistência obstinada e a insensibilidade sob os juízos de Deus; a dureza de coração; a soberba; a presunção; a segurança carnal; o tentar a Deus; o uso de meios ilícitos, a confiança nos lícitos; os deleites e gozos carnais; um zêlo corrupto, cego e indiscreto; a tibieza e o amortecimento nas coisas de Deus; o alienar -nos e apostatar-nos de Deus; o orar ou prestar qualquer culto religioso a santos, anjos ou qualquer outra criatura; todos os pactos com o diabo; o consultar com ele e dar ouvidos às suas sugestões; o fazer dos homes senhores da nossa fé e consciência; o fazer pouco ca so e desprezar a Deus e aos mandamentos; o resistir e entristecer o seu Espírito; o descontentamento e impaciência com as suas dispensações; acusá -lo estultamente dos males com que Ele nos aflige, e o atribuir o louvor de qualquer bem que somos, temos ou p odemos fazer à fortuna, aos ídolos, a nós mesmos, ou a qualquer outra criatura.",
+        r: "Sal. 14:1; Ef. 2:12; Jer. 2:27 -28; I Tess. 1:4; Sal. 81:11; Isa. 43:22 -23; Jer. 4:22; Ose. 4:1-6; Jer. 2:32; At.17:23, 29; Isa. 40:18; Sal. 50:21; Deut. 29:29; Tito 1:16; Heb.12:16; Rom. 1:30; II Tim. 3:2; Fil. 2:21; I João 2:15 -16; e 4:1; Heb. 3:12; Gal. 5:20; At. 26:9; Sal. 78:22; Gen. 4:13; Jer. 5:3; Isa. 43:25; Rom. 2:5; Jer. 13:15; Sal. 19:13; Sof. 1:12; Mat. 4:7; Rom. 3:8; Jer. 17:5; II Tim. 3:4; Gal. 4:17; Apoc. 3:1 e 3:16; Ez. 14:5; Isa. 1:4-5; Oze. 4:12; Apoc. 19:10; Col. 2:18; Rom. 1:25; lev. 20:6; At. 5:3; II Co. 1:24; Deut. 32:15; Prov. 13:13; At. 7:51; Ef. 4:30; Sal. 73:2 -3; Job. 1:22; Luc. 12:19; Dan. 5:23; Deut. 8:17; Hab. 1:16."
+      },
+      {
+        n: 106,
+        q: "Que nos ensina especialmente pela palavras \"além de mim\" no primeiro mandamento?",
+        a: "As palavras \"além de mim\" no primeiro mandamento ensinam -nos que Deus, que tudo vê, nota especialmente e se ofende muito, com o pecado de ter -se qualquer outro Deus, de maneira que elas sirvam de argument o para nos dissuadir desse pecado e de agravá -lo com uma provocação mui ousada; assim como para nos persuadir e fazer como diante dos olhos de deus tudo o que fizemos no seu serviço.",
+        r: "Sal. 44:20-21; I Cron. 28:29"
+      },
+      {
+        n: 107,
+        q: "Qual é o segundo mandamento?",
+        a: "O segundo mandamento é: \"Não farás para tí imagem de escultura, nem figura alguma de tudo o que há em cima no céu, e do que há embaixo na terra; nem de coisas que haja debaixo da terra. Não as adorarás nem lhe dará culto, porque eu sou o Senhor teu Deus, o Deus fo rte e zeloso, que vinga a iniquidade dos pais nos filhos até a terceira e quarta geração daqueles que me aborrecem e que usa de misericórdia até mil gerações com a queles que me amam e que guardam os meus preceitos.\"",
+        r: "Exo. 20:4-6."
+      },
+      {
+        n: 108,
+        q: "Quais são os deveres exigidos no segundo mandamento?",
+        a: "Os deveres exigidos no segundo mandamento são - o receber, observar e guardar, puros e inalterados, todo o culto e todas as ordenaças religiosas que Deus instituiu na sua Palavra, especialmente a oração e ações de graças e m nome de Cristo; a leitura, a prédica, e o ouvir da Palavra; a administração e a recepção dos sacramentos; o governo e a disciplina da igreja; o ministério e a sua manutenção; o jejum religioso, o jurar em nome de Deus e o fazer os votos a Ele; bem como o desaprovar, detestar e opor-nos a todo o culto falso, e, segundo a posição e vocação de um, o remover tal culto e todos os símbolos de idolatria.",
+        r: "Deut. 32:43; Mat 28:20; I Tim. 6:13 -14; Fil. 4:6; Ef. 5:20; Deut. 17:18 -19; At. 15:21; II Tim. 4:2; At 10:33; Mat. 28:19 e 16:18 e 18:15 -17; I Co 12:28; Ef. 4:11 -12; Tim. 5-17-18; Joel 2:12; I Co 7:5; Deut. 6:13; Sal. 76:11; At. 17:16 -17; Sal 16:4; Deut. 7:5; Isa. 30:22."
+      },
+      {
+        n: 109,
+        q: "Quais são os pecados proibidos no segundo mandamento?",
+        a: "Os pecados proibinos no segundo mandamento são - o estabelecer, aconselhar, mandar, usar e aprovar de qualquer maneira qualquer culto religioso não instituído por Deus; o fazer qualquer imagem de Deus, de todas e qualquer das três pessoas, quer interiormente no espírito, quer exteriormen te em qualquer forma de imagem ou semelhança de criatura alguma; toda a adoração dela, ou de Deus nela ou por meio dela; o fazer qualquer qualquer imagem de deuses imaginários e todo o culto ou serviço a eles pertecentes; todas as invensões superticiosas, corrompendo oculto de Deus, acrescentando ou tirando dele, quer sejam inventadas e adotadas por nós, quer recebidas por tradição de outros, embora sob o título de antiguidade, de costume, de devoção, de boa intenção, ou por qualquer outro pretexto; a simon ia, o sacrilégio; toda a negligência, desprezo, impedimento e oposiçào ao culto e ordenanças que Deus instituiu.",
+        r: "Num. 15:39; Deut. 13:6-8; Oze. 5:11; Miq. 6:16; I Reis 11:33 e 12:23; Deut. 12:30-32 e 4:15 -16; At. 17:29; Rom. 1:21 -23,25; Gal. 4:8; Exo. 32:5 ,8; I Reis 18:26 -28; At. 17:22; Col. 2 :21 -23; Mal. 1:7-8,14; Deut. 4:2; Sal. 104:39; Mat. 15:9; I Ped. 1:8; Jer. 44:17; Isa. 55:3 -5; Gal. 1:13 -14; I Sam. 13:12 e 15:21; At. 8:18 -19; Rom. 2:22; Mal. 3:8 e 1:7,13; Mat. 22:5 e 23:13; At. 13:45."
+      },
+      {
+        n: 110,
+        q: "Quais são as razões anexas ao segundo mandamento para lhe dar maior força?",
+        a: "As razões anexas para o segundo mandamento, para lhe dar maior força, contidas nestas palavras: \"Porque eu sou o Senhor teu Deus, o Deus forte e zelozo, que vinga a iniquidade dos pais nos filhos até a terceira e quarta geração daqueles que me aborrecem e que usa de misericórdia até mil gerações com a queles que me amam e que guardam os meus preceitos\", são, além da soberania de Deus sobre nós e o seu direito de propriedade em nós, o seu zelo fervoroso pelo seu culto e indignação vingadora contra todo o culto falso, considerando -o uma apostasia religiosa, tendo por inimigos os violadores desse mandamento e ameaçando puni-los até diversas gerações e tendo por amigos os que guardam os seus mandamentos, prometendo-lhes a misericórdia até muitas gerações.",
+        r: "Exo. 20:5 -6; Sal. 14:11; Apoc. 15:3 -4; Exo. 34:13 -14; I Co. 10 -20-22; Oze 2:2 -4; Deut. 5:29."
+      },
+      {
+        n: 111,
+        q: "Qual é o terceiro mandamento?",
+        a: "O terceiro mandamento é: \"Não tomarás o nome to Senhor teu Deu s em vão, porque o Senhor não terá por inocente aquele que tomar em vão o nome do Senhor seu Deus\".",
+        r: "Exo. 20:7"
+      }
+    ];
+
+    /* =========================================
+       ESTADO & ELEMENTOS DO DOM
+       ========================================= */
+    let currentIndex = 0;
+    let fontSize = 18;
+    const MIN_FONT = 15;
+    const MAX_FONT = 24;
+
+    const card = document.getElementById("card");
+    const mainArea = document.getElementById("mainArea");
+    const qBadge = document.getElementById("qBadge");
+    const qText = document.getElementById("qText");
+    const aText = document.getElementById("aText");
+    const refsBox = document.getElementById("refsBox");
+    const refsText = document.getElementById("refsText");
+    const progressFill = document.getElementById("progressFill");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const jumpSelect = document.getElementById("jumpSelect");
+
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const openIndexBtn = document.getElementById("openIndexBtn");
+    const closeIndexBtn = document.getElementById("closeIndexBtn");
+    const searchInput = document.getElementById("searchInput");
+    const drawerList = document.getElementById("drawerList");
+
+    const fontDecBtn = document.getElementById("fontDecBtn");
+    const fontIncBtn = document.getElementById("fontIncBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+
+    /* =========================================
+       INICIALIZAÇÃO DO SELETOR E ÍNDICE
+       ========================================= */
+    function initSelect() {
+      const frag = document.createDocumentFragment();
+      CATECISMO.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = item.n;
+        frag.appendChild(opt);
+      });
+      jumpSelect.appendChild(frag);
+    }
+
+    function renderDrawerList(filter = "") {
+      const term = filter.trim().toLowerCase();
+      drawerList.innerHTML = "";
+
+      const filtered = CATECISMO.filter((item) => {
+        if (!term) return true;
+        return (
+          String(item.n) === term ||
+          String(item.n).includes(term) ||
+          item.q.toLowerCase().includes(term) ||
+          item.a.toLowerCase().includes(term)
+        );
+      });
+
+      if (filtered.length === 0) {
+        const li = document.createElement("li");
+        li.className = "empty-state";
+        li.textContent = "Nenhuma pergunta encontrada para essa busca.";
+        drawerList.appendChild(li);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach((item) => {
+        const idx = item.n - 1;
+        const li = document.createElement("li");
+        li.className = "drawer-item";
+
+        const a = document.createElement("a");
+        a.href = `#pergunta-${item.n}`;
+        if (idx === currentIndex) a.classList.add("active");
+        a.innerHTML = `<span class="drawer-num">${item.n}.</span><span>${item.q}</span>`;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          goTo(idx);
+          closeDrawer();
+        });
+
+        li.appendChild(a);
+        frag.appendChild(li);
+      });
+      drawerList.appendChild(frag);
+    }
+
+    /* =========================================
+       RENDERIZAÇÃO DA PERGUNTA ATUAL
+       ========================================= */
+    function renderItem(index, animate = true) {
+      const item = CATECISMO[index];
+      if (!item) return;
+
+      const updateDOM = () => {
+        qBadge.textContent = `Pergunta ${item.n}`;
+        qText.textContent = item.q;
+
+        // Resposta (com suporte a sub-itens, como na pergunta 99)
+        aText.innerHTML = "";
+        const p = document.createElement("p");
+        p.textContent = item.a;
+        aText.appendChild(p);
+
+        if (item.subitems && item.subitems.length > 0) {
+          const list = document.createElement("div");
+          list.className = "answer-sublist";
+          item.subitems.forEach((sub) => {
+            const div = document.createElement("div");
+            div.className = "answer-subitem";
+            div.innerHTML = `<p>${sub.text}</p><p class="refs-text" style="margin-top:0.25rem;">${sub.ref}</p>`;
+            list.appendChild(div);
+          });
+          aText.appendChild(list);
+        }
+
+        // Referências bíblicas
+        if (item.r && item.r.trim() !== "") {
+          refsBox.style.display = "block";
+          refsText.textContent = item.r;
+        } else {
+          refsBox.style.display = "none";
+        }
+
+        // Controles e progresso
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === CATECISMO.length - 1;
+        jumpSelect.value = index;
+        progressFill.style.width = `${((index + 1) / CATECISMO.length) * 100}%`;
+
+        // Rola apenas o container interno para o topo
+        mainArea.scrollTop = 0;
+
+        // Atualiza hash na URL para link direto
+        if (location.hash !== `#pergunta-${item.n}`) {
+          history.replaceState(null, "", `#pergunta-${item.n}`);
+        }
+
+        // Destaca item ativo no índice
+        drawerList.querySelectorAll("a").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("href") === `#pergunta-${item.n}`);
+        });
+
+        card.classList.remove("is-changing");
+      };
+
+      if (animate) {
+        card.classList.add("is-changing");
+        setTimeout(updateDOM, 140);
+      } else {
+        updateDOM();
+      }
+    }
+
+    function goTo(index) {
+      const clamped = Math.max(0, Math.min(CATECISMO.length - 1, index));
+      if (clamped === currentIndex) return;
+      currentIndex = clamped;
+      renderItem(currentIndex, true);
+    }
+
+    /* =========================================
+       GAVETA DE ÍNDICE
+       ========================================= */
+    function openDrawer() {
+      renderDrawerList(searchInput.value);
+      drawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        const activeLink = drawerList.querySelector("a.active");
+        if (activeLink) activeLink.scrollIntoView({ block: "center" });
+        searchInput.focus();
+      }, 150);
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    /* =========================================
+       TEMA CLARO / ESCURO & TAMANHO DA FONTE
+       ========================================= */
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("cmw_theme", theme);
+      if (theme === "dark") {
+        // Ícone de Sol
+        themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+      } else {
+        // Ícone de Lua
+        themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+    }
+
+    function setFontSize(size) {
+      fontSize = Math.max(MIN_FONT, Math.min(MAX_FONT, size));
+      document.documentElement.style.setProperty("--font-body-size", `${fontSize}px`);
+      localStorage.setItem("cmw_font_size", fontSize);
+    }
+
+    /* =========================================
+       EVENTOS
+       ========================================= */
+    prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
+    jumpSelect.addEventListener("change", (e) => goTo(Number(e.target.value)));
+
+    openIndexBtn.addEventListener("click", openDrawer);
+    closeIndexBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    searchInput.addEventListener("input", (e) => renderDrawerList(e.target.value));
+
+    fontDecBtn.addEventListener("click", () => setFontSize(fontSize - 1));
+    fontIncBtn.addEventListener("click", () => setFontSize(fontSize + 1));
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Atalhos de teclado
+    document.addEventListener("keydown", (e) => {
+      const isDrawerOpen = drawer.classList.contains("open");
+      if (e.key === "Escape" && isDrawerOpen) {
+        closeDrawer();
+        return;
+      }
+      if (isDrawerOpen || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowLeft") goTo(currentIndex - 1);
+      if (e.key === "ArrowRight") goTo(currentIndex + 1);
+    });
+
+    // Navegação por deslize (swipe) em telas sensíveis ao toque
+    let touchStartX = 0;
+    let touchStartY = 0;
+    mainArea.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    mainArea.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dy) < 50) {
+        if (dx < 0) goTo(currentIndex + 1);
+        else goTo(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    /* =========================================
+       BOOT INICIAL
+       ========================================= */
+    (function init() {
+      // Restaura tema e tamanho da fonte
+      const savedTheme = localStorage.getItem("cmw_theme") || "light";
+      setTheme(savedTheme);
+
+      const savedFont = Number(localStorage.getItem("cmw_font_size"));
+      if (savedFont >= MIN_FONT && savedFont <= MAX_FONT) {
+        setFontSize(savedFont);
+      }
+
+      initSelect();
+
+      // Lê hash inicial se houver (ex: #pergunta-42)
+      const match = location.hash.match(/^#pergunta-(\d+)$/);
+      if (match) {
+        const num = Number(match[1]);
+        if (num >= 1 && num <= CATECISMO.length) {
+          currentIndex = num - 1;
+        }
+      }
+
+      renderDrawerList();
+      renderItem(currentIndex, false);
+    })();
+  </script>
+</body>
+</html>
